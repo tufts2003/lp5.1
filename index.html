@@ -8,12 +8,12 @@
   <meta property="og:title" content="Alpha Summer | The Only School Kids Love More than Vacation" />
   <meta property="og:description" content="One week at Alpha School. By Friday, you'll know if this is your school." />
   <meta property="og:image" content="https://go.alpha.school/hubfs/Landing%20Pages/Logos/Alpha-Bird-Icon-Only.png" />
-  <meta property="og:url" content="https://alphasummer.vercel.app/" />
+  <meta property="og:url" content="https://lp5-1-bay.vercel.app/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="https://alphasummer.vercel.app/FavIcon.webp" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,6 +33,11 @@
             sans:  ['Inter', 'sans-serif'],
             serif: ['Playfair Display', 'Georgia', 'serif'],
           },
+          boxShadow: {
+            'card': '0 4px 24px rgba(79,70,229,0.08)',
+            'card-hover': '0 20px 60px rgba(79,70,229,0.14)',
+            'pricing': '0 8px 40px rgba(79,70,229,0.12)',
+          }
         }
       }
     }
@@ -41,17 +46,28 @@
     /* ── Scroll-reveal ── */
     .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
 
     /* ── Nav ── */
     #main-nav { transition: background 0.35s, box-shadow 0.35s; }
-    #main-nav.nav-transparent { background: transparent; }
-    #main-nav.nav-scrolled { background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(229,227,245,0.8); }
-    #main-nav.nav-scrolled .nav-link { color: #1E1B4B; }
-    #main-nav.nav-scrolled .nav-logo-text { color: #1E1B4B; }
-    #main-nav.nav-scrolled .nav-cta { background: #4F46E5; color: #fff; }
+    #main-nav.nav-scrolled { background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(229,227,245,0.8); }
+    #main-nav.nav-scrolled .nav-link { color: #1E1B4B !important; }
+    #main-nav.nav-scrolled .nav-logo-text { color: #1E1B4B !important; }
+    #main-nav.nav-scrolled .nav-cta { background: #4F46E5 !important; color: #fff !important; border-color: #4F46E5 !important; }
+    #main-nav.nav-scrolled .nav-logo-img { filter: none !important; }
 
-    /* ── Hero video overlay ── */
-    .hero-video-overlay { background: linear-gradient(to bottom, rgba(13,0,80,0.97) 0%, rgba(17,0,104,0.93) 40%, rgba(17,0,104,0.65) 70%, rgba(13,0,80,0.97) 100%); }
+    /* ── Hero ── */
+    .hero-overlay { background: linear-gradient(to bottom, rgba(13,0,80,0.92) 0%, rgba(17,0,104,0.78) 50%, rgba(13,0,80,0.92) 100%); }
+
+    /* ── Video thumbnail play button ── */
+    .yt-thumb { position: relative; cursor: pointer; border-radius: 16px; overflow: hidden; }
+    .yt-thumb img { width: 100%; display: block; transition: transform 0.3s ease; }
+    .yt-thumb:hover img { transform: scale(1.02); }
+    .yt-play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 68px; height: 68px; background: rgba(255,255,255,0.95); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s, background 0.2s; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+    .yt-thumb:hover .yt-play-btn { transform: translate(-50%,-50%) scale(1.08); background: #fff; }
+    .yt-play-btn svg { margin-left: 4px; }
 
     /* ── Card hover lift ── */
     .card-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
@@ -66,19 +82,27 @@
     /* ── Workshop tabs ── */
     .band-panel { display: none; }
     .band-panel.active { display: block; }
-    .band-tab.active { background: #4F46E5; color: #fff; border-color: #4F46E5; }
+    .band-tab { transition: all 0.2s ease; }
+    .band-tab.active { background: #4F46E5 !important; color: #fff !important; border-color: #4F46E5 !important; }
 
-    /* ── Timeline tabs ── */
+    /* ── Parent experience tabs ── */
+    .exp-panel { display: none; }
+    .exp-panel.active { display: block; }
+    .exp-tab { transition: all 0.2s ease; border-bottom: 2px solid transparent; }
+    .exp-tab.active { border-bottom-color: #4F46E5; color: #4F46E5; font-weight: 700; }
+
+    /* ── Academics timeline tabs ── */
     .timeline-panel { display: none; }
     .timeline-panel.active { display: block; }
-    .timeline-tab.active { background: #4F46E5; color: #fff; }
+    .timeline-tab { transition: all 0.2s ease; }
+    .timeline-tab.active { background: #4F46E5 !important; color: #fff !important; }
 
     /* ── Pulse dot ── */
-    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.4)} }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.5)} }
     .pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
 
     /* ── Showcase callout ── */
-    .showcase-box { background: linear-gradient(135deg, rgba(79,70,229,0.08) 0%, rgba(6,182,212,0.06) 100%); border: 1.5px solid rgba(79,70,229,0.2); }
+    .showcase-box { background: linear-gradient(135deg, rgba(79,70,229,0.07) 0%, rgba(6,182,212,0.05) 100%); border: 1.5px solid rgba(79,70,229,0.18); }
 
     /* ── Mobile menu ── */
     #mobile-menu { display: none; }
@@ -87,18 +111,46 @@
     /* ── Section label ── */
     .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
 
-    /* ── Testimonial quote mark ── */
-    .quote-mark { font-family: 'Playfair Display', serif; font-size: 5rem; line-height: 1; color: rgba(79,70,229,0.15); }
-
-    /* ── Press logo filter ── */
-    .press-logo { filter: grayscale(100%) opacity(0.55); transition: filter 0.2s; }
+    /* ── Press logo ── */
+    .press-logo { filter: grayscale(100%) opacity(0.5); transition: filter 0.25s; }
     .press-logo:hover { filter: grayscale(0%) opacity(1); }
 
-    /* ── Scarcity badge ── */
-    .scarcity-text { font-size: 12px; color: #64748b; margin-top: 8px; text-align: center; }
+    /* ── Stat block ── */
+    .stat-block { border-left: 3px solid #4F46E5; }
 
-    /* ── Risk reversal badge ── */
-    .risk-badge { font-size: 11px; font-weight: 600; color: #4F46E5; background: rgba(79,70,229,0.07); border-radius: 6px; padding: 4px 10px; display: inline-block; margin-top: 6px; }
+    /* ── Risk reversal ── */
+    .risk-badge { font-size: 11.5px; font-weight: 600; color: #4F46E5; background: rgba(79,70,229,0.07); border-radius: 6px; padding: 5px 12px; display: inline-block; }
+
+    /* ── Scarcity text ── */
+    .scarcity-text { font-size: 12px; color: #94a3b8; margin-top: 8px; text-align: center; }
+
+    /* ── Map placeholder ── */
+    .map-placeholder { background: linear-gradient(135deg, #F5F4FB 0%, #EEF2FF 100%); border: 1px solid #E5E3F5; }
+
+    /* ── Schedule day card ── */
+    .schedule-card { border-left: 3px solid transparent; transition: border-color 0.2s, background 0.2s; }
+    .schedule-card:hover { border-left-color: #4F46E5; background: #F5F4FB; }
+
+    /* ── Gradient text ── */
+    .gradient-text { background: linear-gradient(135deg, #4F46E5, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    /* ── Testimonial block ── */
+    .testimonial-block { position: relative; }
+    .testimonial-block::before { content: '\201C'; font-family: 'Playfair Display', serif; font-size: 80px; line-height: 1; color: rgba(79,70,229,0.12); position: absolute; top: -10px; left: 0; }
+
+    /* ── Sticky mobile CTA ── */
+    #sticky-cta { display: none; }
+    @media (max-width: 768px) {
+      #sticky-cta { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; padding: 12px 16px; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-top: 1px solid #E5E3F5; box-shadow: 0 -4px 20px rgba(0,0,0,0.08); }
+    }
+
+    /* ── Smooth scroll ── */
+    html { scroll-behavior: smooth; }
+
+    /* ── Custom scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F5F4FB; }
+    ::-webkit-scrollbar-thumb { background: #A5B4FC; border-radius: 3px; }
   </style>
 </head>
 <body class="font-sans bg-white text-slate-900 antialiased">
@@ -106,14 +158,14 @@
 <!-- ═══════════════════════════════════════════════════════
      NAVIGATION
 ════════════════════════════════════════════════════════ -->
-<nav id="main-nav" class="fixed w-full z-50 top-0 left-0 nav-transparent">
+<nav id="main-nav" class="fixed w-full z-50 top-0 left-0">
   <div class="max-w-[1280px] mx-auto px-6 md:px-8 h-[72px] flex items-center justify-between">
     <!-- Logo -->
     <a href="#" class="flex items-center gap-2.5 no-underline">
-      <img src="https://go.alpha.school/hubfs/Landing%20Pages/Logos/Alpha-Bird-Icon-Only.png" alt="Alpha Logo" class="w-10 h-10 object-contain" style="filter:brightness(0) saturate(100%) invert(12%) sepia(87%) saturate(5838%) hue-rotate(244deg) brightness(87%) contrast(144%)" />
-      <span class="nav-logo-text text-[13px] font-extrabold tracking-[0.16em] uppercase text-white"><strong>Alpha</strong> Summer</span>
+      <img src="https://go.alpha.school/hubfs/Landing%20Pages/Logos/Alpha-Bird-Icon-Only.png" alt="Alpha" class="nav-logo-img w-9 h-9 object-contain" style="filter:brightness(0) invert(1)" />
+      <span class="nav-logo-text text-[13px] font-extrabold tracking-[0.16em] uppercase text-white">Alpha Summer</span>
     </a>
-    <!-- Desktop nav -->
+    <!-- Desktop nav links -->
     <div class="hidden md:flex items-center gap-7">
       <a href="#programs" class="nav-link text-[13px] font-medium text-white/80 hover:text-white transition-colors no-underline">Programs</a>
       <a href="#parents" class="nav-link text-[13px] font-medium text-white/80 hover:text-white transition-colors no-underline">Parents</a>
@@ -124,11 +176,11 @@
     </div>
     <!-- Mobile hamburger -->
     <button id="hamburger" class="md:hidden text-white p-2" aria-label="Open menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
   </div>
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="flex-col bg-white border-t border-alpha-border px-6 py-4 gap-4 md:hidden">
+  <div id="mobile-menu" class="flex-col bg-white border-t border-alpha-border px-6 py-4 gap-4 md:hidden shadow-lg">
     <a href="#programs" class="text-sm font-medium text-slate-700 no-underline py-1">Programs</a>
     <a href="#parents" class="text-sm font-medium text-slate-700 no-underline py-1">Parents</a>
     <a href="#academics" class="text-sm font-medium text-slate-700 no-underline py-1">Academics</a>
@@ -142,183 +194,204 @@
      HERO
 ════════════════════════════════════════════════════════ -->
 <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 overflow-hidden bg-alpha-dark">
-  <!-- Background video -->
-  <div class="absolute inset-0 z-0">
-    <iframe class="absolute inset-0 w-full h-full object-cover scale-[1.08]" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&loop=1&playlist=dQw4w9WgXcQ&controls=0&showinfo=0&rel=0&modestbranding=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="pointer-events:none;"></iframe>
-    <div class="hero-video-overlay absolute inset-0"></div>
-  </div>
+  <!-- Background gradient overlay -->
+  <div class="hero-overlay absolute inset-0 z-0"></div>
   <!-- Hero content -->
-  <div class="relative z-10 max-w-[760px] mx-auto">
+  <div class="relative z-10 max-w-[780px] mx-auto pt-20">
     <!-- Pill badge -->
-    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-8">
+    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-8 reveal">
       <span class="pulse-dot w-2 h-2 rounded-full bg-alpha-accent inline-block"></span>
-      <span class="text-[12px] font-semibold tracking-[0.12em] uppercase text-white/90">Now Enrolling · Summer 2026 · June 8 – July 24 · 22 Campuses Nationwide</span>
+      <span class="text-[11.5px] font-semibold tracking-[0.1em] uppercase text-white/90">Now Enrolling · Summer 2026 · 22 Campuses Nationwide</span>
     </div>
-    <h1 class="text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold text-white leading-[1.12] tracking-[-0.02em] mb-3">
+    <h1 class="text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold text-white leading-[1.1] tracking-[-0.025em] mb-4 reveal reveal-delay-1">
       You've heard about Alpha.<br/>
-      <em class="font-serif font-bold not-italic italic">This summer, come try it.</em>
+      <em class="font-serif italic">This summer, come try it.</em>
     </h1>
-    <p class="text-[clamp(1rem,1.6vw,1.2rem)] text-white/75 max-w-[560px] mx-auto leading-[1.7] mb-10">
+    <p class="text-[clamp(1rem,1.6vw,1.15rem)] text-white/70 max-w-[540px] mx-auto leading-[1.75] mb-10 reveal reveal-delay-2">
       One week. That's all it takes to know if this is the school for your family. By Friday, you'll have everything you need to decide.
     </p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a href="https://alphasummer.vercel.app/signup" class="bg-alpha-mid hover:bg-indigo-600 text-white font-bold text-[15px] rounded-full px-8 py-4 transition-all shadow-lg shadow-indigo-900/40 no-underline">Try Alpha this Summer →</a>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center reveal reveal-delay-3">
+      <a href="https://alphasummer.vercel.app/signup" class="bg-alpha-mid hover:bg-indigo-600 text-white font-bold text-[15px] rounded-full px-8 py-4 transition-all shadow-lg shadow-indigo-900/50 no-underline">Try Alpha this Summer →</a>
       <a href="#schedule" class="border border-white/30 hover:border-white/60 text-white font-medium text-[15px] rounded-full px-8 py-4 transition-all no-underline">View the Daily Schedule ↓</a>
+    </div>
+
+    <!-- Hero video thumbnail -->
+    <div class="mt-12 reveal">
+      <div class="yt-thumb max-w-[680px] mx-auto shadow-2xl shadow-indigo-900/50" id="yt-hero-thumb" onclick="playHeroVideo()">
+        <img src="https://img.youtube.com/vi/GffrVXcz8Ck/maxresdefault.jpg" alt="Alpha Summer Movie Trailer" class="rounded-2xl w-full" />
+        <div class="yt-play-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#4F46E5"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+      <div id="yt-hero-player" class="hidden max-w-[680px] mx-auto rounded-2xl overflow-hidden shadow-2xl shadow-indigo-900/50" style="aspect-ratio:16/9">
+        <iframe id="yt-iframe" width="100%" height="100%" src="" frameborder="0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+      </div>
     </div>
   </div>
   <!-- Scroll indicator -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-50">
-    <span class="text-white text-[11px] tracking-widest uppercase">Scroll</span>
-    <svg width="16" height="20" viewBox="0 0 16 20" fill="none"><path d="M8 1v14M2 9l6 6 6-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 opacity-40">
+    <span class="text-white text-[10px] tracking-[0.2em] uppercase">Scroll</span>
+    <svg width="14" height="18" viewBox="0 0 14 18" fill="none"><path d="M7 1v12M1 8l6 6 6-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════
      PRESS BAR
 ════════════════════════════════════════════════════════ -->
-<div class="bg-white border-b border-alpha-border py-8 px-6">
+<div class="bg-white border-b border-alpha-border py-5 px-6">
   <div class="max-w-[1100px] mx-auto">
-    <p class="section-label text-slate-400 text-center mb-6">As Seen In</p>
+    <p class="section-label text-slate-400 text-center mb-5">As Seen In</p>
     <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12">
-      <a href="https://www.today.com" target="_blank" rel="noopener" class="no-underline">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/TODAY_logo_%282013%29.svg/200px-TODAY_logo_%282013%29.svg.png" alt="TODAY" class="press-logo h-7 object-contain" />
+      <a href="https://www.today.com/parents/education/alpha-school-rcna166009" target="_blank" rel="noopener" class="no-underline">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663426218071/TWVWpjlZUJfYlKom.jpg" alt="The Today Show" class="press-logo h-8 object-contain" />
       </a>
-      <a href="https://www.foxnews.com" target="_blank" rel="noopener" class="no-underline">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Fox_News_Channel_logo.svg/200px-Fox_News_Channel_logo.svg.png" alt="Fox News" class="press-logo h-7 object-contain" />
+      <a href="https://www.foxnews.com/media/texas-school-kids-learn-twice-fast-two-hours-day-ai" target="_blank" rel="noopener" class="no-underline">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663426218071/zdxBtVyHJMHvvGAi.png" alt="FOX News" class="press-logo h-7 object-contain" />
       </a>
-      <a href="https://www.nytimes.com" target="_blank" rel="noopener" class="no-underline">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/The_New_York_Times_logo.png/320px-The_New_York_Times_logo.png" alt="New York Times" class="press-logo h-7 object-contain" />
+      <a href="https://www.nytimes.com/2024/04/12/us/alpha-school-ai-learning.html" target="_blank" rel="noopener" class="no-underline">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663426218071/JvhcbdALwKzxLeGf.png" alt="The New York Times" class="press-logo h-6 object-contain" />
       </a>
-      <a href="https://www.wsj.com" target="_blank" rel="noopener" class="no-underline">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/WSJ_Logo.svg/200px-WSJ_Logo.svg.png" alt="Wall Street Journal" class="press-logo h-7 object-contain" />
+      <a href="https://www.wsj.com/articles/alpha-school-ai-education" target="_blank" rel="noopener" class="no-underline">
+        <span class="press-logo text-[1.1rem] font-bold tracking-tight text-slate-700 font-serif" style="font-family:'Times New Roman',serif;letter-spacing:-0.02em">THE WALL STREET JOURNAL</span>
       </a>
-      <a href="https://www.forbes.com" target="_blank" rel="noopener" class="no-underline">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/1px-GoldenGateBridge-001.jpg" alt="Forbes" class="press-logo h-7 object-contain" style="content:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Forbes_logo.svg/200px-Forbes_logo.svg.png')" />
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Forbes_logo.svg/200px-Forbes_logo.svg.png" alt="Forbes" class="press-logo h-7 object-contain" />
+      <a href="https://www.forbes.com/sites/alpha-school" target="_blank" rel="noopener" class="no-underline">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663426218071/oTbcBJIVTEXiAYld.png" alt="Forbes" class="press-logo h-7 object-contain" />
+      </a>
+      <a href="https://podcasts.apple.com/us/podcast/invest-like-the-best" target="_blank" rel="noopener" class="no-underline">
+        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663426218071/vArPKZcxzpPtfTuC.jpg" alt="Invest Like the Best" class="press-logo h-7 object-contain" />
       </a>
     </div>
   </div>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════
-     HOW IT WORKS — Bridge Section (NEW in v5.1)
+     HOW IT WORKS — BRIDGE SECTION
 ════════════════════════════════════════════════════════ -->
-<section class="bg-alpha-bg py-[90px] px-6">
+<section class="bg-alpha-bg py-[80px] px-6">
   <div class="max-w-[1100px] mx-auto">
     <div class="text-center mb-14 reveal">
       <p class="section-label text-alpha-mid mb-3">How It Works</p>
       <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">Three things happen this week.</h2>
-      <p class="text-[clamp(0.95rem,1.4vw,1.05rem)] text-slate-500 mt-3 italic font-serif">All of them will surprise you.</p>
+      <p class="text-[clamp(0.9rem,1.4vw,1.05rem)] text-slate-500 mt-3 font-serif italic">All of them will surprise you.</p>
     </div>
-    <div class="grid md:grid-cols-3 gap-6 reveal">
-      <!-- Column 1: Every Morning -->
-      <div class="bg-white rounded-[20px] border border-alpha-border p-8 card-lift">
-        <div class="w-10 h-10 rounded-xl bg-alpha-mid/10 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Every Morning -->
+      <div class="bg-white rounded-[20px] border border-alpha-border p-8 card-lift reveal reveal-delay-1">
+        <div class="w-11 h-11 rounded-xl bg-alpha-mid/10 flex items-center justify-center mb-5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </div>
         <p class="section-label text-alpha-mid mb-2">Every Morning</p>
-        <h3 class="text-[1.25rem] font-extrabold text-alpha-dark leading-[1.2] mb-3">Two hours of academics.</h3>
-        <p class="text-sm text-slate-600 leading-[1.7]">Not two hours of sitting in a classroom. Two hours of one-on-one, AI-powered instruction at exactly your child's level — not their grade level. On Tuesday, you'll get a nationally standardized NWEA MAP® report showing exactly where they stand. By Friday, you'll have a personalized plan for what comes next.</p>
-        <a href="#academics" class="inline-flex items-center gap-1.5 text-alpha-mid font-semibold text-sm mt-5 no-underline hover:gap-2.5 transition-all">See how the academics work ↓</a>
+        <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-3 leading-[1.25]">Two hours of academics.</h3>
+        <p class="text-sm text-slate-600 leading-[1.75]">Not two hours of sitting in a classroom. Two hours of one-on-one, AI-powered instruction at exactly your child's level — not their grade level. On Tuesday, you'll get a nationally standardized NWEA MAP® report showing exactly where they stand. By Friday, you'll have a personalized plan for what comes next.</p>
+        <a href="#academics" class="inline-block mt-5 text-[13px] font-semibold text-alpha-mid hover:underline no-underline">See how the academics work ↓</a>
       </div>
-      <!-- Column 2: Every Afternoon -->
-      <div class="bg-white rounded-[20px] border border-alpha-border p-8 card-lift">
-        <div class="w-10 h-10 rounded-xl bg-alpha-accent/10 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+
+      <!-- Every Afternoon -->
+      <div class="bg-white rounded-[20px] border border-alpha-border p-8 card-lift reveal reveal-delay-2">
+        <div class="w-11 h-11 rounded-xl bg-alpha-accent/10 flex items-center justify-center mb-5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
         <p class="section-label text-alpha-accent mb-2">Every Afternoon</p>
-        <h3 class="text-[1.25rem] font-extrabold text-alpha-dark leading-[1.2] mb-3">Two workshops. One impossible combination.</h3>
-        <p class="text-sm text-slate-600 leading-[1.7]">One AI-driven project. One high-stakes physical challenge. Both designed specifically for your child's age band. They're not doing simple arts and crafts. They're publishing hardcover books, launching mobile apps, building autonomous robots, and learning combat sports. On Friday, they show you what they built.</p>
-        <a href="#workshops" class="inline-flex items-center gap-1.5 text-alpha-accent font-semibold text-sm mt-5 no-underline hover:gap-2.5 transition-all">See every workshop by grade ↓</a>
+        <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-3 leading-[1.25]">Two workshops. One impossible combination.</h3>
+        <p class="text-sm text-slate-600 leading-[1.75]">One AI-driven project. One high-stakes physical challenge. Both designed specifically for your child's age band. They're not doing simple arts and crafts. They're publishing hardcover books, launching mobile apps, building autonomous robots, and learning combat sports. On Friday, they show you what they built.</p>
+        <a href="#workshops" class="inline-block mt-5 text-[13px] font-semibold text-alpha-mid hover:underline no-underline">See every workshop by grade ↓</a>
       </div>
-      <!-- Column 3: By Friday -->
-      <div class="bg-white rounded-[20px] border border-alpha-border p-8 card-lift">
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center mb-5">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+
+      <!-- By Friday -->
+      <div class="bg-white rounded-[20px] border border-alpha-border p-8 card-lift reveal reveal-delay-3">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center mb-5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
         <p class="section-label text-emerald-600 mb-2">By Friday</p>
-        <h3 class="text-[1.25rem] font-extrabold text-alpha-dark leading-[1.2] mb-3">You'll have everything you need to decide.</h3>
-        <p class="text-sm text-slate-600 leading-[1.7]">Your child presents at the Friday Showcase. You receive a 12-dimension Student Profile — a portrait of who your child is, written by their guide across the week. Your Dean of Parents sits with you one-on-one to walk through the academic plan and the path to full enrollment. Most families make the decision before they leave.</p>
+        <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-3 leading-[1.25]">You'll have everything you need to decide.</h3>
+        <p class="text-sm text-slate-600 leading-[1.75]">Your child presents at the Friday Showcase. You receive a 12-dimension Student Profile — a portrait of who your child is, written by their guide across the week. Your Dean of Parents sits with you one-on-one to walk through the academic plan and the path to full enrollment. Most families make the decision before they leave.</p>
       </div>
     </div>
+
     <!-- Closing line -->
-    <p class="text-center text-slate-500 text-[1rem] italic font-serif mt-12 max-w-[640px] mx-auto reveal">
-      The 1-week Alpha Experience is the real Alpha School experience — so you can see it before you commit.
-    </p>
+    <p class="text-center text-[1rem] font-serif italic text-slate-500 mt-12 reveal">The 1-week Alpha Experience is the real Alpha School experience — so you can see it before you commit.</p>
+
+    <!-- CTA -->
+    <div class="text-center mt-8 reveal">
+      <a href="https://alphasummer.vercel.app/signup" class="inline-flex items-center gap-2 bg-alpha-mid hover:bg-indigo-600 text-white font-bold text-[15px] rounded-full px-8 py-4 transition-all shadow-lg shadow-indigo-200 no-underline">Reserve Your Week →</a>
+    </div>
   </div>
 </section>
-
-</body>
-</html>
 
 <!-- ═══════════════════════════════════════════════════════
      PROGRAMS / PRICING
 ════════════════════════════════════════════════════════ -->
-<section id="programs" class="bg-white py-[100px] px-6">
+<section id="programs" class="bg-white py-[80px] px-6">
   <div class="max-w-[1100px] mx-auto">
     <div class="text-center mb-14 reveal">
       <p class="section-label text-alpha-mid mb-3">The Programs</p>
-      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">
-        Those skills that sound "too good to be true"?<br/>
-        <span class="font-serif italic font-bold">One week could change your mind.</span>
-      </h2>
-      <p class="text-[clamp(0.9rem,1.4vw,1.05rem)] text-slate-500 max-w-[640px] mx-auto mt-4 leading-[1.75]">Alpha Summer is not a summer camp. It's the real Alpha School experience — the same academics, the same guides, the same workshops — compressed into a week or a month for families who want to see it before they commit.</p>
+      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">Choose your starting point.</h2>
+      <p class="text-[clamp(0.9rem,1.4vw,1rem)] text-slate-500 mt-3 max-w-[520px] mx-auto leading-[1.75]">Both programs include the full Alpha model — personalized academics, life skills workshops, and a Friday Showcase. The only difference is the depth of the commitment.</p>
     </div>
 
-    <!-- Pricing cards -->
-    <div id="enrollment" class="grid lg:grid-cols-2 gap-6 mt-[52px] reveal">
+    <div class="grid md:grid-cols-2 gap-6 max-w-[860px] mx-auto">
       <!-- Alpha Experience -->
-      <div class="flex flex-col bg-white border-[1.5px] border-alpha-border rounded-[20px] p-10 overflow-hidden card-lift">
-        <p class="section-label text-alpha-mid mb-2">Alpha Experience</p>
-        <h3 class="text-[1.65rem] font-extrabold text-slate-900 leading-[1.2] mb-1">One Week at Alpha School</h3>
-        <p class="text-sm text-slate-500 mb-6">The complete Alpha experience in 5 days.</p>
-        <div class="flex items-end gap-2 mb-1">
-          <span class="text-[2.2rem] font-extrabold text-alpha-dark">From $1,500</span>
+      <div class="bg-white rounded-[24px] border border-alpha-border p-8 shadow-pricing card-lift reveal reveal-delay-1 flex flex-col">
+        <div class="mb-6">
+          <p class="section-label text-slate-400 mb-2">Alpha Experience</p>
+          <h3 class="text-[1.7rem] font-extrabold text-alpha-dark leading-[1.2]">One week.<br/>The full picture.</h3>
         </div>
-        <span class="risk-badge mb-5">Full refund if cancelled 30+ days out. No risk.</span>
-        <ul class="space-y-2.5 mb-8 flex-1">
-          <li class="flex items-start gap-2.5 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> 5 days of AI-powered personalized academics</li>
-          <li class="flex items-start gap-2.5 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> 2 life skills workshops (AI project + physical challenge)</li>
-          <li class="flex items-start gap-2.5 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> NWEA MAP® diagnostic report (Tuesday)</li>
-          <li class="flex items-start gap-2.5 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> 12-dimension Student Profile (Friday)</li>
-          <li class="flex items-start gap-2.5 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> Friday Showcase — your child presents what they built</li>
-          <li class="flex items-start gap-2.5 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> 1-on-1 Dean of Parents enrollment consultation</li>
-          <li class="flex items-start gap-2.5 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> No Shadow Day required</li>
+        <ul class="space-y-3 mb-8 flex-1">
+          <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> 5 days of AI-powered personalized academics</li>
+          <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> 2 life skills workshops (AI + physical movement)</li>
+          <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> Tuesday NWEA MAP® diagnostic report</li>
+          <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> Thursday 12-dimension Student Profile</li>
+          <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> Friday Showcase + 1:1 Dean of Parents session</li>
+          <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5">✓</span> Personalized Alpha Academic Plan</li>
         </ul>
-        <a href="https://alphasummer.vercel.app/signup" class="bg-alpha-mid hover:bg-indigo-600 text-white font-bold text-[15px] rounded-full px-8 py-4 text-center transition-all no-underline block">Reserve Your Week →</a>
-        <p class="scarcity-text">Spots are limited — guides work with small groups only.</p>
+        <div class="border-t border-alpha-border pt-6">
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="text-[2.2rem] font-extrabold text-alpha-dark">$1,500</span>
+            <span class="text-slate-400 text-sm">/ week</span>
+          </div>
+          <div class="risk-badge mb-4">Full refund if cancelled 30+ days out. No risk.</div>
+          <a href="https://alphasummer.vercel.app/signup" class="block w-full bg-alpha-mid hover:bg-indigo-600 text-white text-center font-bold text-[15px] rounded-full py-3.5 transition-all no-underline">Reserve Your Week →</a>
+          <p class="scarcity-text">Spots are limited — guides work with small groups only.</p>
+        </div>
       </div>
+
       <!-- Alpha Transform -->
-      <div class="flex flex-col bg-alpha-deep text-white rounded-[20px] p-10 overflow-hidden card-lift relative">
-        <div class="absolute top-6 right-6 bg-alpha-accent text-white text-[10px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">Most Popular</div>
-        <p class="section-label text-alpha-light mb-2">Alpha Transform</p>
-        <h3 class="text-[1.65rem] font-extrabold text-white leading-[1.2] mb-1">One Month at Alpha School</h3>
-        <p class="text-sm text-white/60 mb-6">Four weeks of real growth. Real data. Real change.</p>
-        <div class="flex items-end gap-2 mb-1">
-          <span class="text-[2.2rem] font-extrabold text-white">From $5,400</span>
+      <div class="bg-alpha-dark rounded-[24px] p-8 shadow-pricing card-lift reveal reveal-delay-2 flex flex-col relative overflow-hidden">
+        <!-- Most popular badge -->
+        <div class="absolute top-5 right-5">
+          <span class="bg-alpha-accent text-white text-[10.5px] font-bold tracking-[0.1em] uppercase rounded-full px-3 py-1">Most Popular</span>
         </div>
-        <span class="inline-block text-[11px] font-semibold text-alpha-light bg-white/10 rounded-md px-3 py-1 mb-5">Full refund if cancelled 30+ days out. No risk.</span>
-        <ul class="space-y-2.5 mb-8 flex-1">
-          <li class="flex items-start gap-2.5 text-sm text-white/85"><span class="text-alpha-accent mt-0.5">✓</span> Everything in Alpha Experience, ×4</li>
-          <li class="flex items-start gap-2.5 text-sm text-white/85"><span class="text-alpha-accent mt-0.5">✓</span> Measurable academic growth in 30 days</li>
-          <li class="flex items-start gap-2.5 text-sm text-white/85"><span class="text-alpha-accent mt-0.5">✓</span> 4 weeks of AI-powered personalized academics</li>
-          <li class="flex items-start gap-2.5 text-sm text-white/85"><span class="text-alpha-accent mt-0.5">✓</span> 8 life skills workshops across all 4 weeks</li>
-          <li class="flex items-start gap-2.5 text-sm text-white/85"><span class="text-alpha-accent mt-0.5">✓</span> Weekly progress reports + final academic plan</li>
-          <li class="flex items-start gap-2.5 text-sm text-white/85"><span class="text-alpha-accent mt-0.5">✓</span> Deep-dive Student Profile built over 4 weeks</li>
-          <li class="flex items-start gap-2.5 text-sm text-white/85"><span class="text-alpha-accent mt-0.5">✓</span> Priority fall enrollment consideration</li>
+        <div class="mb-6">
+          <p class="section-label text-alpha-light mb-2">Alpha Transform</p>
+          <h3 class="text-[1.7rem] font-extrabold text-white leading-[1.2]">Four weeks.<br/>Real transformation.</h3>
+        </div>
+        <ul class="space-y-3 mb-8 flex-1">
+          <li class="flex items-start gap-3 text-sm text-white/80"><span class="text-alpha-accent mt-0.5">✓</span> Everything in Alpha Experience</li>
+          <li class="flex items-start gap-3 text-sm text-white/80"><span class="text-alpha-accent mt-0.5">✓</span> 4 full weeks of the Alpha model</li>
+          <li class="flex items-start gap-3 text-sm text-white/80"><span class="text-alpha-accent mt-0.5">✓</span> 4 different workshop combinations</li>
+          <li class="flex items-start gap-3 text-sm text-white/80"><span class="text-alpha-accent mt-0.5">✓</span> Measurable academic growth in 30 days</li>
+          <li class="flex items-start gap-3 text-sm text-white/80"><span class="text-alpha-accent mt-0.5">✓</span> Weekly progress reports from your guide</li>
+          <li class="flex items-start gap-3 text-sm text-white/80"><span class="text-alpha-accent mt-0.5">✓</span> End-of-program enrollment consultation</li>
         </ul>
-        <a href="https://alphasummer.vercel.app/signup" class="bg-white text-alpha-deep hover:bg-alpha-bg font-bold text-[15px] rounded-full px-8 py-4 text-center transition-all no-underline block">Reserve Your Month →</a>
-        <p class="scarcity-text text-white/50">Spots are limited — guides work with small groups only.</p>
+        <div class="border-t border-white/15 pt-6">
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="text-[2.2rem] font-extrabold text-white">$5,400</span>
+            <span class="text-white/40 text-sm">/ 4 weeks</span>
+          </div>
+          <div class="text-[11.5px] font-semibold text-alpha-accent bg-alpha-accent/10 rounded-md px-3 py-1.5 inline-block mb-4">Full refund if cancelled 30+ days out. No risk.</div>
+          <a href="https://alphasummer.vercel.app/signup" class="block w-full bg-white hover:bg-alpha-bg text-alpha-dark text-center font-bold text-[15px] rounded-full py-3.5 transition-all no-underline">Reserve Your Month →</a>
+          <p class="text-[12px] text-white/40 mt-2 text-center">Spots are limited — guides work with small groups only.</p>
+        </div>
       </div>
     </div>
 
     <!-- Testimonial -->
-    <div class="mt-16 max-w-[700px] mx-auto text-center reveal">
-      <p class="quote-mark leading-none mb-2">"</p>
-      <blockquote class="text-[1.15rem] font-serif italic text-slate-700 leading-[1.7]">
-        "To see this type of growth in a year in a traditional school setting is impressive. To see this type of growth in 30 days... it's such significant change in such a short period of time that it's really mind-blowing. That's just not the traditional school way."
-      </blockquote>
-      <p class="text-sm font-semibold text-alpha-mid mt-4">— Elementary Parent, Santa Barbara</p>
+    <div class="max-w-[640px] mx-auto mt-14 reveal">
+      <div class="testimonial-block pl-8 pt-2">
+        <p class="text-[1.05rem] font-serif italic text-slate-700 leading-[1.8]">"To see this type of growth in a year in a traditional school setting is impressive. To see this type of growth in 30 days... it's such significant change in such a short period of time that it's really mind-blowing. That's just not the traditional school way."</p>
+        <p class="text-[13px] font-semibold text-slate-500 mt-4">— Elementary Parent, Santa Barbara</p>
+      </div>
     </div>
   </div>
 </section>
@@ -326,59 +399,171 @@
 <!-- ═══════════════════════════════════════════════════════
      ACADEMICS
 ════════════════════════════════════════════════════════ -->
-<section id="academics" class="bg-alpha-bg py-[100px] px-6">
+<section id="academics" class="bg-alpha-dark py-[80px] px-6">
   <div class="max-w-[1100px] mx-auto">
     <div class="text-center mb-14 reveal">
-      <p class="section-label text-alpha-mid mb-3">The Academics</p>
-      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">
-        Skeptical that 2 hours a day is enough?<br/>
-        <span class="font-serif italic font-bold">The data will change your mind.</span>
-      </h2>
-      <p class="text-[clamp(0.9rem,1.4vw,1.05rem)] text-slate-500 max-w-[680px] mx-auto mt-4 leading-[1.75]">
-        At Alpha, every morning starts with two hours of one-on-one, AI-powered instruction — adaptive software that meets your child exactly where they are, not where their grade says they should be. The result is learning that actually sticks. <a href="https://alpha.school" target="_blank" class="text-alpha-mid font-semibold no-underline hover:underline">See how Alpha students learn to love school →</a>
-      </p>
-      <!-- 43% stat -->
-      <div class="inline-flex items-center gap-3 bg-white border border-alpha-border rounded-2xl px-6 py-4 mt-8">
-        <span class="text-[2rem] font-extrabold text-alpha-mid">43%</span>
-        <span class="text-sm text-slate-600 text-left max-w-[240px]">of Alpha students say they prefer school to summer vacation</span>
+      <p class="section-label text-alpha-light mb-3">The Academics</p>
+      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-white leading-[1.15] tracking-[-0.02em]">Skeptical that 2 hours a day<br/>is enough? <em class="font-serif italic">The data will change your mind.</em></h2>
+      <p class="text-[clamp(0.9rem,1.4vw,1rem)] text-white/60 mt-4 max-w-[520px] mx-auto leading-[1.75]">Alpha students learn twice as fast as their peers in traditional schools — not because they work harder, but because every minute is spent at exactly the right level for them.</p>
+    </div>
+
+    <!-- Stat blocks -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14 reveal">
+      <div class="bg-white/8 rounded-2xl p-6 text-center border border-white/10">
+        <div class="text-[2.6rem] font-extrabold text-white leading-none mb-1">2×</div>
+        <div class="text-[12px] text-white/60 leading-[1.5]">Faster learning than traditional school</div>
+      </div>
+      <div class="bg-white/8 rounded-2xl p-6 text-center border border-white/10">
+        <div class="text-[2.6rem] font-extrabold text-alpha-accent leading-none mb-1">Top 2%</div>
+        <div class="text-[12px] text-white/60 leading-[1.5]">National ranking of Alpha graduates</div>
+      </div>
+      <div class="bg-white/8 rounded-2xl p-6 text-center border border-white/10">
+        <div class="text-[2.6rem] font-extrabold text-white leading-none mb-1">2 hrs</div>
+        <div class="text-[12px] text-white/60 leading-[1.5]">Of focused academics per day</div>
+      </div>
+      <div class="bg-white/8 rounded-2xl p-6 text-center border border-white/10">
+        <div class="text-[2.6rem] font-extrabold text-white leading-none mb-1">100%</div>
+        <div class="text-[12px] text-white/60 leading-[1.5]">Personalized to your child's level</div>
       </div>
     </div>
 
     <!-- Timeline tabs -->
-    <div class="reveal">
+    <div class="mb-8 reveal">
       <div class="flex flex-wrap gap-2 justify-center mb-8">
-        <button class="timeline-tab active text-[13px] font-semibold rounded-full px-5 py-2 border border-alpha-border bg-white text-slate-600 transition-all" data-tab="before">Before Alpha Summer</button>
-        <button class="timeline-tab text-[13px] font-semibold rounded-full px-5 py-2 border border-alpha-border bg-white text-slate-600 transition-all" data-tab="during">During the Week</button>
-        <button class="timeline-tab text-[13px] font-semibold rounded-full px-5 py-2 border border-alpha-border bg-white text-slate-600 transition-all" data-tab="endofweek">End of Week</button>
-        <button class="timeline-tab text-[13px] font-semibold rounded-full px-5 py-2 border border-alpha-border bg-white text-slate-600 transition-all" data-tab="after">After Alpha Summer</button>
+        <button class="timeline-tab active bg-white/15 text-white text-[13px] font-semibold rounded-full px-5 py-2" onclick="switchTimeline('tuesday', this)">Tuesday</button>
+        <button class="timeline-tab bg-white/8 text-white/60 text-[13px] font-semibold rounded-full px-5 py-2" onclick="switchTimeline('thursday', this)">Thursday</button>
+        <button class="timeline-tab bg-white/8 text-white/60 text-[13px] font-semibold rounded-full px-5 py-2" onclick="switchTimeline('friday', this)">Friday</button>
       </div>
 
-      <div id="tab-before" class="timeline-panel active bg-white rounded-[20px] border border-alpha-border p-8 md:p-10">
-        <h3 class="text-[1.3rem] font-extrabold text-alpha-dark mb-3">Before your child arrives</h3>
-        <p class="text-slate-600 leading-[1.7] mb-4">Your child takes a nationally standardized NWEA MAP® diagnostic. This tells us exactly where they are in math and reading — not by grade level, but by actual mastery. We use this to build their personalized learning path before Day 1.</p>
-        <div class="flex items-center gap-2 text-sm text-alpha-mid font-semibold"><span>✓</span> NWEA MAP® diagnostic sent before arrival</div>
+      <!-- Tuesday panel -->
+      <div id="panel-tuesday" class="timeline-panel active">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="section-label text-alpha-light mb-3">Tuesday Deliverable</p>
+            <h3 class="text-[1.5rem] font-extrabold text-white leading-[1.3] mb-4">Your child's real academic level. In writing.</h3>
+            <p class="text-white/70 text-sm leading-[1.8] mb-6">On Tuesday afternoon, you receive a nationally standardized NWEA MAP® Growth report — the same diagnostic used by 11 million students across the US. It shows exactly where your child stands in Reading and Math, independent of their grade level. No more guessing. Just data.</p>
+            <div class="flex items-center gap-3 bg-white/8 rounded-xl p-4 border border-white/10">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <p class="text-[13px] text-white/70">No Shadow Day required. You get the data on day two.</p>
+            </div>
+          </div>
+          <div class="bg-white/5 rounded-2xl border border-white/10 p-6">
+            <p class="text-[11px] font-bold tracking-[0.15em] uppercase text-white/40 mb-4">Sample Academic Performance Snapshot</p>
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663426218071/HlsUrRHFzSLrTCdR.png" alt="Sample Academic Performance Snapshot" class="w-full rounded-xl" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+            <div class="hidden">
+              <!-- Fallback NWEA table -->
+              <div class="space-y-3">
+                <div class="flex justify-between items-center py-2 border-b border-white/10">
+                  <span class="text-white/60 text-sm">Student</span><span class="text-white font-bold text-sm">Timmy J.</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-white/10">
+                  <span class="text-white/60 text-sm">Grade</span><span class="text-white font-bold text-sm">4th Grade</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-white/10">
+                  <span class="text-white/60 text-sm">Reading RIT</span><span class="text-alpha-accent font-bold text-sm">228 (Grade 7 level)</span>
+                </div>
+                <div class="flex justify-between items-center py-2 border-b border-white/10">
+                  <span class="text-white/60 text-sm">Math RIT</span><span class="text-alpha-accent font-bold text-sm">219 (Grade 6 level)</span>
+                </div>
+                <div class="flex justify-between items-center py-2">
+                  <span class="text-white/60 text-sm">Percentile</span><span class="text-white font-bold text-sm">Top 8% nationally</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="tab-during" class="timeline-panel bg-white rounded-[20px] border border-alpha-border p-8 md:p-10">
-        <h3 class="text-[1.3rem] font-extrabold text-alpha-dark mb-3">Tuesday: You get the data</h3>
-        <p class="text-slate-600 leading-[1.7] mb-4">On Tuesday, you receive your child's full NWEA MAP® report — a nationally standardized snapshot of exactly where they stand in math and reading. Most parents are surprised. Some are shocked. All of them are grateful they finally know.</p>
-        <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-alpha-mid no-underline hover:underline">View Sample Report → <span class="text-[10px] font-bold tracking-widest uppercase bg-alpha-mid/10 rounded px-2 py-0.5">Sample Report — Timmy, Grade 4</span></a>
+
+      <!-- Thursday panel -->
+      <div id="panel-thursday" class="timeline-panel">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="section-label text-alpha-light mb-3">Thursday Deliverable</p>
+            <h3 class="text-[1.5rem] font-extrabold text-white leading-[1.3] mb-4">A 12-dimension portrait of your child.</h3>
+            <p class="text-white/70 text-sm leading-[1.8] mb-6">On Thursday, your guide delivers the Student Profile — a detailed assessment across 12 dimensions of character, motivation, and learning style. It's not a report card. It's a blueprint for how your child learns best, what drives them, and what they're capable of when the environment is right.</p>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-[13px] text-white/70"><span class="text-alpha-accent">→</span> How they respond to challenge</div>
+              <div class="flex items-center gap-2 text-[13px] text-white/70"><span class="text-alpha-accent">→</span> What motivates them intrinsically</div>
+              <div class="flex items-center gap-2 text-[13px] text-white/70"><span class="text-alpha-accent">→</span> Their collaboration and leadership style</div>
+              <div class="flex items-center gap-2 text-[13px] text-white/70"><span class="text-alpha-accent">→</span> Areas of exceptional strength and growth opportunity</div>
+            </div>
+          </div>
+          <div class="bg-white/5 rounded-2xl border border-white/10 p-6">
+            <p class="text-[11px] font-bold tracking-[0.15em] uppercase text-white/40 mb-4">Sample Student Profile — Timmy J., Grade 4</p>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-white/70 text-[12px]">Intrinsic Motivation</span>
+                <div class="flex gap-1">
+                  <div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-white/20"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/70 text-[12px]">Growth Mindset</span>
+                <div class="flex gap-1">
+                  <div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/70 text-[12px]">Collaboration</span>
+                <div class="flex gap-1">
+                  <div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-white/20"></div><div class="w-3 h-3 rounded-full bg-white/20"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/70 text-[12px]">Self-Direction</span>
+                <div class="flex gap-1">
+                  <div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-white/20"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/70 text-[12px]">Leadership Potential</span>
+                <div class="flex gap-1">
+                  <div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div><div class="w-3 h-3 rounded-full bg-alpha-accent"></div>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-white/30 mt-4 italic">+ 7 more dimensions</p>
+          </div>
+        </div>
       </div>
-      <div id="tab-endofweek" class="timeline-panel bg-white rounded-[20px] border border-alpha-border p-8 md:p-10">
-        <h3 class="text-[1.3rem] font-extrabold text-alpha-dark mb-3">Friday: You leave with a plan</h3>
-        <p class="text-slate-600 leading-[1.7] mb-4">By Friday, your child's guide has completed their 12-dimension Student Profile. Your Dean of Parents presents a personalized Academic Snapshot and walks you through the path to full enrollment. You leave with a clear, confident answer — not a brochure.</p>
-        <div class="flex items-center gap-2 text-sm text-alpha-mid font-semibold"><span>✓</span> Student Profile + Academic Plan delivered Friday</div>
-      </div>
-      <div id="tab-after" class="timeline-panel bg-white rounded-[20px] border border-alpha-border p-8 md:p-10">
-        <h3 class="text-[1.3rem] font-extrabold text-alpha-dark mb-3">After the week: the path is clear</h3>
-        <p class="text-slate-600 leading-[1.7] mb-4">Your Dean of Parents follows up with your child's full academic plan, fall enrollment details, and next steps. Alpha Summer is designed to be your family's on-ramp to full-time Alpha. Many families enroll before they leave on Friday.</p>
-        <div class="flex items-center gap-2 text-sm text-alpha-mid font-semibold"><span>✓</span> No separate Shadow Day or application required</div>
+
+      <!-- Friday panel -->
+      <div id="panel-friday" class="timeline-panel">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="section-label text-alpha-light mb-3">Friday Deliverable</p>
+            <h3 class="text-[1.5rem] font-extrabold text-white leading-[1.3] mb-4">The Showcase. The Plan. The Decision.</h3>
+            <p class="text-white/70 text-sm leading-[1.8] mb-6">Friday is the culmination of the week. Your child presents their completed project to an audience of parents — the app they built, the book they published, the robot they programmed. Then your Dean of Parents sits with you one-on-one to walk through the Alpha Academic Plan and answer every question about full enrollment.</p>
+            <div class="bg-white/8 rounded-xl p-4 border border-white/10">
+              <p class="text-[13px] text-white/80 font-medium">"Most families make the enrollment decision before they leave on Friday."</p>
+              <p class="text-[11px] text-white/40 mt-1">— Alpha Dean of Parents</p>
+            </div>
+          </div>
+          <div class="bg-white/5 rounded-2xl border border-white/10 p-6">
+            <p class="text-[11px] font-bold tracking-[0.15em] uppercase text-white/40 mb-4">Sample Alpha Academic Plan — Timmy J.</p>
+            <div class="space-y-3">
+              <div class="flex justify-between items-start py-2 border-b border-white/10">
+                <span class="text-white/60 text-[12px]">Current Level</span><span class="text-white font-semibold text-[12px]">2–3 grades ahead</span>
+              </div>
+              <div class="flex justify-between items-start py-2 border-b border-white/10">
+                <span class="text-white/60 text-[12px]">Recommended Track</span><span class="text-alpha-accent font-semibold text-[12px]">Advanced STEM</span>
+              </div>
+              <div class="flex justify-between items-start py-2 border-b border-white/10">
+                <span class="text-white/60 text-[12px]">Fall Start Date</span><span class="text-white font-semibold text-[12px]">August 25, 2026</span>
+              </div>
+              <div class="flex justify-between items-start py-2">
+                <span class="text-white/60 text-[12px]">Enrollment Deadline</span><span class="text-white font-semibold text-[12px]">August 15, 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Contextual CTA after Academics -->
-    <div class="mt-14 text-center reveal">
-      <a href="https://alphasummer.vercel.app/signup" class="inline-flex items-center gap-2 bg-alpha-mid hover:bg-indigo-600 text-white font-bold text-[15px] rounded-full px-8 py-4 transition-all shadow-lg shadow-indigo-200 no-underline">See Your Child's Academic Snapshot — Reserve Your Week →</a>
-      <p class="scarcity-text mt-2">Spots are limited — guides work with small groups only.</p>
+    <!-- Academics CTA -->
+    <div class="text-center mt-10 reveal">
+      <a href="https://alphasummer.vercel.app/signup" class="inline-flex items-center gap-2 bg-white text-alpha-dark font-bold text-[15px] rounded-full px-8 py-4 hover:bg-alpha-bg transition-all no-underline">See Your Child's Academic Snapshot — Reserve Your Week →</a>
+      <p class="text-[12px] text-white/30 mt-2">Spots are limited — guides work with small groups only.</p>
     </div>
   </div>
 </section>
@@ -386,141 +571,173 @@
 <!-- ═══════════════════════════════════════════════════════
      LIFE SKILLS WORKSHOPS
 ════════════════════════════════════════════════════════ -->
-<section id="workshops" class="bg-white py-[100px] px-6">
+<section id="workshops" class="bg-alpha-bg py-[80px] px-6">
   <div class="max-w-[1100px] mx-auto">
-    <div class="text-center mb-14 reveal">
+    <div class="text-center mb-10 reveal">
       <p class="section-label text-alpha-mid mb-3">The Workshops</p>
-      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">Two workshops a day.<br/><span class="font-serif italic font-bold">One impossible result by Friday.</span></h2>
-      <p class="text-[clamp(0.9rem,1.4vw,1.05rem)] text-slate-500 max-w-[660px] mx-auto mt-4 leading-[1.75]">Every afternoon, your child tackles two workshops built for their exact age band: one AI-driven project that pushes their mind, and one high-stakes physical challenge that builds grit. They're not just learning skills — they're building something real. On Friday, they show you.</p>
+      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">Two workshops a day.<br/><em class="font-serif italic">One impossible result by Friday.</em></h2>
+      <p class="text-[clamp(0.9rem,1.4vw,1rem)] text-slate-500 mt-4 max-w-[560px] mx-auto leading-[1.75]">Every grade band gets a curated combination of one AI-first project and one high-movement physical challenge. Select your child's grade to see what they'll build and do this summer.</p>
     </div>
 
     <!-- Grade band tabs -->
     <div class="flex flex-wrap gap-2 justify-center mb-10 reveal">
-      <button class="band-tab active text-[13px] font-semibold rounded-full px-5 py-2.5 border border-alpha-border bg-white text-slate-600 transition-all" data-band="k1">K–1 <span class="text-[11px] text-slate-400 ml-1">Ages 5–6</span></button>
-      <button class="band-tab text-[13px] font-semibold rounded-full px-5 py-2.5 border border-alpha-border bg-white text-slate-600 transition-all" data-band="g23">2–3 <span class="text-[11px] text-slate-400 ml-1">Ages 7–8</span></button>
-      <button class="band-tab text-[13px] font-semibold rounded-full px-5 py-2.5 border border-alpha-border bg-white text-slate-600 transition-all" data-band="g45">4–5 <span class="text-[11px] text-slate-400 ml-1">Ages 9–10</span></button>
-      <button class="band-tab text-[13px] font-semibold rounded-full px-5 py-2.5 border border-alpha-border bg-white text-slate-600 transition-all" data-band="g68">6–8 <span class="text-[11px] text-slate-400 ml-1">Ages 11–13</span></button>
+      <button class="band-tab active border border-alpha-border bg-white text-alpha-dark text-[13px] font-semibold rounded-full px-5 py-2.5" onclick="switchBand('k1', this)">Grades K–1</button>
+      <button class="band-tab border border-alpha-border bg-white text-slate-500 text-[13px] font-semibold rounded-full px-5 py-2.5" onclick="switchBand('23', this)">Grades 2–3</button>
+      <button class="band-tab border border-alpha-border bg-white text-slate-500 text-[13px] font-semibold rounded-full px-5 py-2.5" onclick="switchBand('45', this)">Grades 4–5</button>
+      <button class="band-tab border border-alpha-border bg-white text-slate-500 text-[13px] font-semibold rounded-full px-5 py-2.5" onclick="switchBand('68', this)">Grades 6–8</button>
     </div>
 
-    <!-- K-1 Band -->
-    <div id="band-k1" class="band-panel active reveal">
-      <p class="text-center font-serif italic text-[1.15rem] text-slate-500 mb-8">"I can do anything if I keep trying."</p>
+    <!-- K-1 Panel -->
+    <div id="band-k1" class="band-panel active">
+      <div class="text-center mb-8">
+        <p class="text-[1.1rem] font-serif italic text-slate-500">"I can do anything if I keep trying."</p>
+      </div>
       <div class="grid md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-8 card-lift">
+        <!-- AI Workshop -->
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7 card-lift">
           <div class="flex items-center gap-2 mb-4">
-            <span class="section-label text-alpha-mid bg-alpha-mid/10 rounded-full px-3 py-1">AI + Storytelling</span>
+            <span class="bg-alpha-mid/10 text-alpha-mid text-[10.5px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">AI Workshop</span>
           </div>
           <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">AI Storybook Authors</h3>
-          <p class="text-sm text-slate-600 leading-[1.7]">Your kindergartener describes their characters, settings, and plot to an AI collaborator. The AI generates stunning illustrations. By Friday, they have a professionally printed hardcover book with their name on the cover — a book they wrote.</p>
-          <div class="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Friday Takeaway</div>
-          <div class="text-sm font-semibold text-alpha-dark mt-1">A published hardcover book. Their name. Their story.</div>
-        </div>
-        <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-8 card-lift">
-          <div class="flex items-center gap-2 mb-4">
-            <span class="section-label text-alpha-accent bg-alpha-accent/10 rounded-full px-3 py-1">Grit</span>
+          <p class="text-sm text-slate-600 leading-[1.75] mb-4">Students collaborate with AI to write, illustrate, and design their own hardcover storybook. They learn how to give instructions to AI, how to edit and improve AI output, and how to make creative decisions that are entirely their own.</p>
+          <div class="bg-alpha-bg rounded-xl p-4">
+            <p class="text-[12px] font-semibold text-slate-500 mb-1">Wow Factor Takeaway</p>
+            <p class="text-[13px] text-alpha-dark font-medium">A real, printed hardcover book. Their name on the cover. Their story inside.</p>
           </div>
-          <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">Martial Arts</h3>
-          <p class="text-sm text-slate-600 leading-[1.7]">Your five-year-old learns focus, discipline, and perseverance through a structured martial arts curriculum. They practice forms, earn their first belt progression, and build the physical confidence that carries into every other part of their day.</p>
-          <div class="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Friday Takeaway</div>
-          <div class="text-sm font-semibold text-alpha-dark mt-1">A performed martial arts form in front of the full audience.</div>
+        </div>
+        <!-- Physical Workshop -->
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7 card-lift">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="bg-alpha-accent/10 text-alpha-accent text-[10.5px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">Movement Workshop</span>
+          </div>
+          <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">Martial Arts Fundamentals</h3>
+          <p class="text-sm text-slate-600 leading-[1.75] mb-4">Students learn the foundational movements, discipline, and confidence of martial arts. Every session builds focus, physical coordination, and the understanding that hard things get easier with practice.</p>
+          <div class="bg-alpha-bg rounded-xl p-4">
+            <p class="text-[12px] font-semibold text-slate-500 mb-1">Wow Factor Takeaway</p>
+            <p class="text-[13px] text-alpha-dark font-medium">A belt promotion ceremony. They earned it.</p>
+          </div>
         </div>
       </div>
       <!-- Friday Showcase callout -->
-      <div class="showcase-box rounded-[16px] p-6 text-center">
+      <div class="showcase-box rounded-[20px] p-7 text-center">
         <p class="section-label text-alpha-mid mb-2">Friday Showcase</p>
-        <h4 class="text-[1.15rem] font-extrabold text-alpha-dark mb-2">The Author's Gala</h4>
-        <p class="text-sm text-slate-600 max-w-[540px] mx-auto leading-[1.7]">Parents gather as their kindergarteners and first-graders take the stage to read from the hardcover books they wrote and illustrated — with AI as their creative partner. Then they perform their martial arts form. The room is always in tears.</p>
+        <h4 class="text-[1.3rem] font-extrabold text-alpha-dark mb-2">The Author's Gala</h4>
+        <p class="text-sm text-slate-600 max-w-[480px] mx-auto leading-[1.75]">Students stand at the front of the room and read their published storybook aloud to an audience of parents. You leave with the book in your hands. They leave knowing they're an author.</p>
       </div>
     </div>
 
-    <!-- 2-3 Band -->
-    <div id="band-g23" class="band-panel reveal">
-      <p class="text-center font-serif italic text-[1.15rem] text-slate-500 mb-8">"Do the impossible."</p>
+    <!-- 2-3 Panel -->
+    <div id="band-23" class="band-panel">
+      <div class="text-center mb-8">
+        <p class="text-[1.1rem] font-serif italic text-slate-500">"Do the impossible."</p>
+      </div>
       <div class="grid md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-8 card-lift">
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7 card-lift">
           <div class="flex items-center gap-2 mb-4">
-            <span class="section-label text-alpha-mid bg-alpha-mid/10 rounded-full px-3 py-1">AI + Engineering</span>
+            <span class="bg-alpha-mid/10 text-alpha-mid text-[10.5px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">AI Workshop</span>
           </div>
           <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">AI Toy Inventors</h3>
-          <p class="text-sm text-slate-600 leading-[1.7]">Your 2nd or 3rd grader designs, names, and pitches an original toy concept using AI design tools. They build a prototype, create packaging, and develop a price point. By Friday, they've run a real product launch — complete with a pitch to the parent audience.</p>
-          <div class="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Friday Takeaway</div>
-          <div class="text-sm font-semibold text-alpha-dark mt-1">A product prototype + a live pitch to parents.</div>
+          <p class="text-sm text-slate-600 leading-[1.75] mb-4">Students use AI design tools to invent, prototype, and pitch an original toy concept. They learn product thinking, how to use AI as a creative partner, and how to present an idea to a real audience.</p>
+          <div class="bg-alpha-bg rounded-xl p-4">
+            <p class="text-[12px] font-semibold text-slate-500 mb-1">Wow Factor Takeaway</p>
+            <p class="text-[13px] text-alpha-dark font-medium">A full product pitch deck and a 3D-printed prototype of their toy.</p>
+          </div>
         </div>
-        <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-8 card-lift">
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7 card-lift">
           <div class="flex items-center gap-2 mb-4">
-            <span class="section-label text-alpha-accent bg-alpha-accent/10 rounded-full px-3 py-1">Grit</span>
+            <span class="bg-alpha-accent/10 text-alpha-accent text-[10.5px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">Movement Workshop</span>
           </div>
           <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">Drone Pilots</h3>
-          <p class="text-sm text-slate-600 leading-[1.7]">Students learn to fly and program drones through a series of increasingly challenging obstacle courses. They earn certifications at each level and compete in a final timed flight challenge — building spatial reasoning, hand-eye coordination, and the grit to fail and retry.</p>
-          <div class="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Friday Takeaway</div>
-          <div class="text-sm font-semibold text-alpha-dark mt-1">A drone pilot certification + a live flight demonstration.</div>
+          <p class="text-sm text-slate-600 leading-[1.75] mb-4">Students learn to fly drones through increasingly complex obstacle courses. They develop spatial reasoning, focus under pressure, and the confidence that comes from mastering a real piece of technology.</p>
+          <div class="bg-alpha-bg rounded-xl p-4">
+            <p class="text-[12px] font-semibold text-slate-500 mb-1">Wow Factor Takeaway</p>
+            <p class="text-[13px] text-alpha-dark font-medium">A timed obstacle course race. They set the record. Or they beat it.</p>
+          </div>
         </div>
       </div>
-      <div class="showcase-box rounded-[16px] p-6 text-center">
+      <div class="showcase-box rounded-[20px] p-7 text-center">
         <p class="section-label text-alpha-mid mb-2">Friday Showcase</p>
-        <h4 class="text-[1.15rem] font-extrabold text-alpha-dark mb-2">The Alpha Toy Fair</h4>
-        <p class="text-sm text-slate-600 max-w-[540px] mx-auto leading-[1.7]">Students set up booths and pitch their original toy inventions to parents, guides, and a panel of "investors." Then they take to the drone course for a live flight demonstration. Parents expect a school project. They get a product launch and an air show.</p>
+        <h4 class="text-[1.3rem] font-extrabold text-alpha-dark mb-2">The Alpha Toy Fair</h4>
+        <p class="text-sm text-slate-600 max-w-[480px] mx-auto leading-[1.75]">Students set up their own booth and pitch their toy invention to parents, just like a real product launch. You scan the QR code and see the prototype. They learn what it feels like to sell an idea.</p>
       </div>
     </div>
 
-    <!-- 4-5 Band -->
-    <div id="band-g45" class="band-panel reveal">
-      <p class="text-center font-serif italic text-[1.15rem] text-slate-500 mb-8">"We > Me."</p>
+    <!-- 4-5 Panel -->
+    <div id="band-45" class="band-panel">
+      <div class="text-center mb-8">
+        <p class="text-[1.1rem] font-serif italic text-slate-500">"We > Me."</p>
+      </div>
       <div class="grid md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-8 card-lift">
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7 card-lift">
           <div class="flex items-center gap-2 mb-4">
-            <span class="section-label text-alpha-mid bg-alpha-mid/10 rounded-full px-3 py-1">AI + Development</span>
+            <span class="bg-alpha-mid/10 text-alpha-mid text-[10.5px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">AI Workshop</span>
           </div>
           <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">App Architects</h3>
-          <p class="text-sm text-slate-600 leading-[1.7]">Your 4th or 5th grader designs and builds a working mobile app using AI-assisted development tools. They define the problem, design the user experience, write the logic, and deploy it. By Friday, parents scan a QR code and open the app their child built.</p>
-          <div class="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Friday Takeaway</div>
-          <div class="text-sm font-semibold text-alpha-dark mt-1">A live, scannable app URL. Built by a 10-year-old.</div>
+          <p class="text-sm text-slate-600 leading-[1.75] mb-4">Students design and build a real mobile app using AI-assisted development tools. They define the problem their app solves, design the user experience, and write the logic that makes it work.</p>
+          <div class="bg-alpha-bg rounded-xl p-4">
+            <p class="text-[12px] font-semibold text-slate-500 mb-1">Wow Factor Takeaway</p>
+            <p class="text-[13px] text-alpha-dark font-medium">A live, working app with a real URL. Parents scan the QR code and open it on their phone.</p>
+          </div>
         </div>
-        <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-8 card-lift">
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7 card-lift">
           <div class="flex items-center gap-2 mb-4">
-            <span class="section-label text-alpha-accent bg-alpha-accent/10 rounded-full px-3 py-1">Grit</span>
+            <span class="bg-alpha-accent/10 text-alpha-accent text-[10.5px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">Movement Workshop</span>
           </div>
           <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">Survival Sutures</h3>
-          <p class="text-sm text-slate-600 leading-[1.7]">Students learn real wilderness first aid and basic suturing techniques used by first responders. They practice on simulation pads, earn a certification, and complete a timed field scenario. It's the most intense afternoon of the week — and the one they talk about for months.</p>
-          <div class="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Friday Takeaway</div>
-          <div class="text-sm font-semibold text-alpha-dark mt-1">A first aid certification + a live scenario demonstration.</div>
+          <p class="text-sm text-slate-600 leading-[1.75] mb-4">Students learn real emergency first aid and suturing techniques on training pads. They develop composure under pressure, fine motor precision, and the confidence that comes from knowing they can handle a real emergency.</p>
+          <div class="bg-alpha-bg rounded-xl p-4">
+            <p class="text-[12px] font-semibold text-slate-500 mb-1">Wow Factor Takeaway</p>
+            <p class="text-[13px] text-alpha-dark font-medium">A first aid certification and a suturing kit they built themselves.</p>
+          </div>
         </div>
       </div>
-      <div class="showcase-box rounded-[16px] p-6 text-center">
+      <div class="showcase-box rounded-[20px] p-7 text-center">
         <p class="section-label text-alpha-mid mb-2">Friday Showcase</p>
-        <h4 class="text-[1.15rem] font-extrabold text-alpha-dark mb-2">The App Launch Keynote</h4>
-        <p class="text-sm text-slate-600 max-w-[540px] mx-auto leading-[1.7]">Students present their apps on stage in a keynote-style format. Parents in the audience scan QR codes and open the app their child built — live, on their phones. Then the first aid team runs a mock emergency scenario. Parents come expecting a school presentation. They leave having downloaded their kid's app.</p>
+        <h4 class="text-[1.3rem] font-extrabold text-alpha-dark mb-2">The App Launch Keynote</h4>
+        <p class="text-sm text-slate-600 max-w-[480px] mx-auto leading-[1.75]">Students present their app on stage in a live keynote format — the problem it solves, how it works, and a live demo. Parents open the app on their phones in real time. You'll be filming it.</p>
       </div>
     </div>
 
-    <!-- 6-8 Band -->
-    <div id="band-g68" class="band-panel reveal">
-      <p class="text-center font-serif italic text-[1.15rem] text-slate-500 mb-8">"They built a robot that thinks for itself."</p>
+    <!-- 6-8 Panel -->
+    <div id="band-68" class="band-panel">
+      <div class="text-center mb-8">
+        <p class="text-[1.1rem] font-serif italic text-slate-500">"They built a robot that thinks for itself."</p>
+      </div>
       <div class="grid md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-8 card-lift">
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7 card-lift">
           <div class="flex items-center gap-2 mb-4">
-            <span class="section-label text-alpha-mid bg-alpha-mid/10 rounded-full px-3 py-1">AI + Robotics</span>
+            <span class="bg-alpha-mid/10 text-alpha-mid text-[10.5px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">AI Workshop</span>
           </div>
           <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">Autonomous Robotics</h3>
-          <p class="text-sm text-slate-600 leading-[1.7]">Middle schoolers design, build, and program autonomous robots that navigate real-world obstacle courses without human input. They write the decision logic, test and iterate, and compete in a final autonomous challenge. It's engineering, AI, and systems thinking — in five days.</p>
-          <div class="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Friday Takeaway</div>
-          <div class="text-sm font-semibold text-alpha-dark mt-1">A fully autonomous robot that navigates a live course.</div>
+          <p class="text-sm text-slate-600 leading-[1.75] mb-4">Students build and program autonomous robots using AI decision-making logic. They learn how to define a problem, design a solution, write the code, and test it against real-world conditions.</p>
+          <div class="bg-alpha-bg rounded-xl p-4">
+            <p class="text-[12px] font-semibold text-slate-500 mb-1">Wow Factor Takeaway</p>
+            <p class="text-[13px] text-alpha-dark font-medium">A fully autonomous robot they built, programmed, and own. It navigates a course on its own.</p>
+          </div>
         </div>
-        <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-8 card-lift">
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7 card-lift">
           <div class="flex items-center gap-2 mb-4">
-            <span class="section-label text-alpha-accent bg-alpha-accent/10 rounded-full px-3 py-1">Grit</span>
+            <span class="bg-alpha-accent/10 text-alpha-accent text-[10.5px] font-bold tracking-[0.12em] uppercase rounded-full px-3 py-1">Movement Workshop</span>
           </div>
           <h3 class="text-[1.2rem] font-extrabold text-alpha-dark mb-2">Combat Sports</h3>
-          <p class="text-sm text-slate-600 leading-[1.7]">Students train in a structured combat sports curriculum — learning discipline, controlled aggression, and the mental toughness to face a real opponent. They spar in a supervised environment, earn a ranking, and compete in a final demonstration match. It's the hardest thing they've done all week. They love it.</p>
-          <div class="mt-4 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Friday Takeaway</div>
-          <div class="text-sm font-semibold text-alpha-dark mt-1">A live sparring demonstration + a combat sports ranking.</div>
+          <p class="text-sm text-slate-600 leading-[1.75] mb-4">Students train in boxing and wrestling fundamentals with professional coaches. They develop discipline, physical confidence, and the mental toughness that comes from learning to compete — and lose — with grace.</p>
+          <div class="bg-alpha-bg rounded-xl p-4">
+            <p class="text-[12px] font-semibold text-slate-500 mb-1">Wow Factor Takeaway</p>
+            <p class="text-[13px] text-alpha-dark font-medium">A sparring showcase. They step into the ring. Parents watch.</p>
+          </div>
         </div>
       </div>
-      <div class="showcase-box rounded-[16px] p-6 text-center">
+      <div class="showcase-box rounded-[20px] p-7 text-center">
         <p class="section-label text-alpha-mid mb-2">Friday Showcase</p>
-        <h4 class="text-[1.15rem] font-extrabold text-alpha-dark mb-2">The Autonomous Arena</h4>
-        <p class="text-sm text-slate-600 max-w-[540px] mx-auto leading-[1.7]">Robots navigate a live obstacle course autonomously while their builders narrate the decision logic to the audience. Then the combat sports team takes the floor for a live demonstration match. Parents come expecting a science fair. They get a robotics competition and a fight night.</p>
+        <h4 class="text-[1.3rem] font-extrabold text-alpha-dark mb-2">The Autonomous Arena</h4>
+        <p class="text-sm text-slate-600 max-w-[480px] mx-auto leading-[1.75]">Students run their autonomous robots through a live competition course in front of parents. Then they step into the sparring ring. Two showcases. One Friday. You won't want to miss either.</p>
       </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-12 reveal">
+      <a href="https://alphasummer.vercel.app/signup" class="inline-flex items-center gap-2 bg-alpha-mid hover:bg-indigo-600 text-white font-bold text-[15px] rounded-full px-8 py-4 transition-all shadow-lg shadow-indigo-200 no-underline">Reserve Your Child's Spot →</a>
+      <p class="scarcity-text">Spots are limited — guides work with small groups only.</p>
     </div>
   </div>
 </section>
@@ -528,84 +745,50 @@
 <!-- ═══════════════════════════════════════════════════════
      GUIDES / STUDENT PROFILE
 ════════════════════════════════════════════════════════ -->
-<section id="guides" class="bg-alpha-bg py-[100px] px-6">
+<section id="guides" class="bg-white py-[80px] px-6">
   <div class="max-w-[1100px] mx-auto">
-    <div class="grid lg:grid-cols-2 gap-16 items-center">
-      <!-- Left: copy -->
-      <div class="reveal">
-        <p class="section-label text-alpha-mid mb-3">The Guides</p>
-        <h2 class="text-[clamp(1.9rem,3vw,2.8rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em] mb-5">In five days, your child's guide will truly know them.</h2>
-        <p class="text-slate-600 leading-[1.75] mb-5">Alpha guides are not teachers. They don't stand at a board and deliver content to a room. Their entire job is to know your child — what drives them, what blocks them, and how to unlock their best. By Friday, they've built a 12-dimension portrait of your child that most parents say is more accurate than anything they've received in years of parent-teacher conferences.</p>
-        <p class="text-slate-600 leading-[1.75] mb-8">The Student Profile covers motivation style, learning approach, social dynamics, adversity response, leadership tendencies, and more. It becomes the foundation for your child's personalized academic plan — and the starting point for every conversation about full enrollment.</p>
+    <div class="text-center mb-14 reveal">
+      <p class="section-label text-alpha-mid mb-3">The Guides</p>
+      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">Not teachers.<br/><em class="font-serif italic">Dedicated guides who know your child.</em></h2>
+      <p class="text-[clamp(0.9rem,1.4vw,1rem)] text-slate-500 mt-4 max-w-[540px] mx-auto leading-[1.75]">At Alpha, guides don't teach to a classroom. They focus entirely on motivating and unlocking each individual student. The AI handles the instruction. The guide handles the human.</p>
+    </div>
 
-        <!-- What guides are NOT boxes -->
-        <div class="grid grid-cols-2 gap-3 mb-8">
-          <div class="bg-white rounded-xl border border-alpha-border p-4">
-            <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">Not a teacher</div>
-            <div class="text-sm text-slate-700">Guides don't deliver content. They unlock motivation and hold your child accountable to their own goals.</div>
-          </div>
-          <div class="bg-white rounded-xl border border-alpha-border p-4">
-            <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">Not a counselor</div>
-            <div class="text-sm text-slate-700">Guides are high-performance coaches. They set big goals, give direct feedback, and celebrate real wins.</div>
-          </div>
-          <div class="bg-white rounded-xl border border-alpha-border p-4">
-            <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">Not a babysitter</div>
-            <div class="text-sm text-slate-700">Every interaction is intentional. Guides know exactly where each student is and what they need next.</div>
-          </div>
-          <div class="bg-white rounded-xl border border-alpha-border p-4">
-            <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">Not temporary</div>
-            <div class="text-sm text-slate-700">The relationship built in one week becomes the foundation for full-time enrollment. Guides carry the profile forward.</div>
-          </div>
+    <div class="grid md:grid-cols-3 gap-6 mb-14">
+      <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-7 card-lift reveal reveal-delay-1">
+        <div class="w-10 h-10 rounded-xl bg-alpha-mid/10 flex items-center justify-center mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
-
-        <!-- Testimonial -->
-        <div class="border-l-4 border-alpha-mid pl-5">
-          <p class="font-serif italic text-slate-700 leading-[1.7] text-[1rem]">"I think what's the real unlock is the guides because the guides really know your child and they're focused on how to motivate your child... the one thing it can't eat is motivation and accountability."</p>
-          <p class="text-sm font-semibold text-alpha-mid mt-3">— Elementary Parent, Santa Barbara</p>
-        </div>
+        <h3 class="text-[1.05rem] font-extrabold text-alpha-dark mb-2">They know your child</h3>
+        <p class="text-sm text-slate-600 leading-[1.75]">By Tuesday, your guide has already identified how your child learns best, what motivates them, and where they need the most support. By Friday, they've written a 12-dimension portrait of your child that most parents say is the most accurate description they've ever read.</p>
       </div>
-
-      <!-- Right: Student Profile sample -->
-      <div class="reveal">
-        <div class="bg-white rounded-[20px] border border-alpha-border overflow-hidden shadow-xl shadow-indigo-100/50">
-          <div class="bg-alpha-deep px-6 py-4 flex items-center justify-between">
-            <div>
-              <h4 class="text-white font-bold text-sm">Alpha Experience · Student Profile</h4>
-              <p class="text-white/50 text-xs mt-0.5">Presented Friday · Built across 5 days</p>
-            </div>
-            <span class="bg-alpha-bg/20 border border-white/20 rounded-lg px-3 py-1.5 text-[11px] font-bold text-white uppercase tracking-[0.1em]">Sample</span>
-          </div>
-          <div class="divide-y divide-slate-100">
-            <div class="px-6 py-4">
-              <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">What Motivates This Child</div>
-              <div class="text-sm text-slate-700 leading-[1.5]">Mastery and peer recognition. Responds strongly to challenges framed as "can you figure this out?" rather than direct instruction.</div>
-            </div>
-            <div class="px-6 py-4">
-              <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">How They Handle Adversity</div>
-              <div class="text-sm text-slate-700 leading-[1.5]">Initial resistance, then strong recovery. By Day 3, was the first to re-attempt a failed challenge without prompting.</div>
-            </div>
-            <div class="px-6 py-4">
-              <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">Social & Leadership Style</div>
-              <div class="text-sm text-slate-700 leading-[1.5]">Natural connector. Gravitates toward collaborative tasks. Becomes a quiet leader when given ownership of a project.</div>
-            </div>
-            <div class="px-6 py-4">
-              <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">Academic Recommendation</div>
-              <div class="text-sm text-slate-700 leading-[1.5]">Ready for Grade 6 math content despite being in Grade 4. Reading at Grade 7 level. Recommend accelerated track in both subjects.</div>
-            </div>
-            <div class="px-6 py-4 bg-alpha-bg/50">
-              <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400 mb-1">Guide's Note</div>
-              <div class="text-sm text-slate-600 italic leading-[1.5]">"Timmy is the kind of kid who will do anything for the right reason. Give him a real challenge, tell him why it matters, and get out of his way. He's going to do something remarkable."</div>
-            </div>
-          </div>
+      <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-7 card-lift reveal reveal-delay-2">
+        <div class="w-10 h-10 rounded-xl bg-alpha-mid/10 flex items-center justify-center mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         </div>
-        <p class="text-center text-xs text-slate-400 mt-3">Sample profile — Timmy, Grade 4 · <a href="#" class="text-alpha-mid no-underline hover:underline">View full PDF →</a></p>
+        <h3 class="text-[1.05rem] font-extrabold text-alpha-dark mb-2">They focus on motivation</h3>
+        <p class="text-sm text-slate-600 leading-[1.75]">The AI can teach any subject at any level. What it can't do is motivate a 9-year-old who had a bad morning. That's the guide's job. They set big goals, give direct feedback, and hold students accountable in a way that feels like support — not pressure.</p>
+      </div>
+      <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-7 card-lift reveal reveal-delay-3">
+        <div class="w-10 h-10 rounded-xl bg-alpha-mid/10 flex items-center justify-center mb-5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="text-[1.05rem] font-extrabold text-alpha-dark mb-2">They free parents from the middle</h3>
+        <p class="text-sm text-slate-600 leading-[1.75]">At Alpha, the guide owns the relationship with the student. The Dean of Parents owns the relationship with you. You never have to be the intermediary between your child and their school again. That's not a small thing.</p>
       </div>
     </div>
 
-    <!-- Contextual CTA after Guides -->
-    <div class="mt-14 text-center reveal">
+    <!-- Testimonial -->
+    <div class="max-w-[640px] mx-auto reveal">
+      <div class="testimonial-block pl-8 pt-2">
+        <p class="text-[1.05rem] font-serif italic text-slate-700 leading-[1.8]">"I think what's the real unlock is the guides because the guides really know your child and they're focused on how to motivate your child... the one thing it can't eat is motivation and accountability."</p>
+        <p class="text-[13px] font-semibold text-slate-500 mt-4">— Elementary Parent, Santa Barbara</p>
+      </div>
+    </div>
+
+    <!-- Contextual CTA -->
+    <div class="text-center mt-12 reveal">
       <a href="https://alphasummer.vercel.app/signup" class="inline-flex items-center gap-2 bg-alpha-mid hover:bg-indigo-600 text-white font-bold text-[15px] rounded-full px-8 py-4 transition-all shadow-lg shadow-indigo-200 no-underline">Get Your Child's 12-Dimension Profile →</a>
-      <p class="scarcity-text mt-2">Spots are limited — guides work with small groups only.</p>
+      <p class="scarcity-text">Spots are limited — guides work with small groups only.</p>
     </div>
   </div>
 </section>
@@ -613,45 +796,91 @@
 <!-- ═══════════════════════════════════════════════════════
      PARENT EXPERIENCE
 ════════════════════════════════════════════════════════ -->
-<section id="parents" class="bg-white py-[100px] px-6">
+<section id="parents" class="bg-alpha-bg py-[80px] px-6">
   <div class="max-w-[1100px] mx-auto">
-    <div class="text-center mb-14 reveal">
-      <p class="section-label text-alpha-mid mb-3">The Community</p>
-      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">You're about to find your people.</h2>
-      <p class="text-[clamp(0.9rem,1.4vw,1.05rem)] text-slate-500 max-w-[640px] mx-auto mt-4 leading-[1.75]">Alpha Summer isn't just a week for your child. It's your introduction to the Alpha parent community — one of the most engaged, ambitious, and genuinely supportive groups of families you'll ever encounter.</p>
+    <div class="text-center mb-12 reveal">
+      <p class="section-label text-alpha-mid mb-3">The Parent Experience</p>
+      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">You're not just enrolling a child.<br/><em class="font-serif italic">You're joining a community.</em></h2>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-6 reveal">
-      <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-7 card-lift">
-        <div class="w-10 h-10 rounded-xl bg-alpha-mid/10 flex items-center justify-center mb-4">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <!-- Experience tabs -->
+    <div class="flex flex-wrap gap-0 justify-center border-b border-alpha-border mb-10 reveal">
+      <button class="exp-tab active text-[13px] font-semibold text-slate-700 px-6 py-3" onclick="switchExp('before', this)">Before the Week</button>
+      <button class="exp-tab text-[13px] font-medium text-slate-400 px-6 py-3" onclick="switchExp('during', this)">During the Week</button>
+      <button class="exp-tab text-[13px] font-medium text-slate-400 px-6 py-3" onclick="switchExp('endofweek', this)">End of Week</button>
+      <button class="exp-tab text-[13px] font-medium text-slate-400 px-6 py-3" onclick="switchExp('after', this)">After the Week</button>
+    </div>
+
+    <div id="exp-before" class="exp-panel active reveal">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-[1.4rem] font-extrabold text-alpha-dark mb-4">You'll know exactly what to expect.</h3>
+          <p class="text-slate-600 text-sm leading-[1.8] mb-4">Before the week begins, your Dean of Parents walks you through the full schedule, the academic assessment process, and what your child will be building. No surprises. Just preparation.</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> Welcome call with your Dean of Parents</li>
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> Full week schedule and workshop overview</li>
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> What to bring and how to prepare your child</li>
+          </ul>
         </div>
-        <h3 class="font-extrabold text-alpha-dark mb-2">Private Parent Community</h3>
-        <p class="text-sm text-slate-600 leading-[1.7]">The moment you register, you're invited into our private parent hub — direct access to current Alpha families, exclusive content, and event invites before your child's first day.</p>
-      </div>
-      <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-7 card-lift">
-        <div class="w-10 h-10 rounded-xl bg-alpha-mid/10 flex items-center justify-center mb-4">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7">
+          <p class="text-sm text-slate-600 italic leading-[1.8]">"I've never felt more prepared for a new school experience. By the time Monday morning came, my daughter was excited — not nervous."</p>
+          <p class="text-[12px] font-semibold text-slate-400 mt-3">— Alpha Parent, Austin</p>
         </div>
-        <h3 class="font-extrabold text-alpha-dark mb-2">Dean of Parents</h3>
-        <p class="text-sm text-slate-600 leading-[1.7]">Every campus has a dedicated Dean of Parents — your personal point of contact for everything from enrollment questions to community events. They're not an admin. They're your advocate.</p>
-      </div>
-      <div class="bg-alpha-bg rounded-[20px] border border-alpha-border p-7 card-lift">
-        <div class="w-10 h-10 rounded-xl bg-alpha-mid/10 flex items-center justify-center mb-4">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <h3 class="font-extrabold text-alpha-dark mb-2">Families Who Build Things</h3>
-        <p class="text-sm text-slate-600 leading-[1.7]">Alpha families are a self-selected group of parents who believe in doing things differently. Entrepreneurs, builders, thinkers. The kind of people you want your kids growing up around.</p>
       </div>
     </div>
 
-    <!-- Testimonial -->
-    <div class="mt-16 max-w-[700px] mx-auto text-center reveal">
-      <p class="quote-mark leading-none mb-2">"</p>
-      <blockquote class="text-[1.15rem] font-serif italic text-slate-700 leading-[1.7]">
-        "One thing we've noticed about the community of families that have joined Alpha is that it's a real community of doers. These are people who have created businesses, they're building things out in the real world — and they're interesting and they're fun."
-      </blockquote>
-      <p class="text-sm font-semibold text-alpha-mid mt-4">— Elementary Parent, Santa Barbara</p>
+    <div id="exp-during" class="exp-panel reveal">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-[1.4rem] font-extrabold text-alpha-dark mb-4">Wednesday evening: You see the academics live.</h3>
+          <p class="text-slate-600 text-sm leading-[1.8] mb-4">On Wednesday evening, parents are invited back to campus for a TimeBack walkthrough. Bring your laptop. Your guide will show you exactly how the 2-hour academic model works — the software, the pacing, the personalization. Most parents leave saying they wish they'd had this.</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> Live demo of the AI-powered academic software</li>
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> See your child's Tuesday MAP results in context</li>
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> Q&A with your guide and Dean of Parents</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7">
+          <p class="text-sm text-slate-600 italic leading-[1.8]">"Wednesday night was the moment I understood. I sat down with the software and within 20 minutes I was thinking — why didn't I have this when I was in school?"</p>
+          <p class="text-[12px] font-semibold text-slate-400 mt-3">— Alpha Parent, Scottsdale</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="exp-endofweek" class="exp-panel reveal">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-[1.4rem] font-extrabold text-alpha-dark mb-4">Friday: The Showcase. The Profile. The Decision.</h3>
+          <p class="text-slate-600 text-sm leading-[1.8] mb-4">Friday is the day everything comes together. Your child presents at the Showcase. You receive the Student Profile. Your Dean of Parents walks you through the Alpha Academic Plan and answers every question about full enrollment.</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> The Friday Showcase — your child presents to parents</li>
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> 12-dimension Student Profile delivered</li>
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> 1:1 enrollment consultation with Dean of Parents</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7">
+          <p class="text-sm text-slate-600 italic leading-[1.8]">"I walked in on Friday not sure what to expect. I walked out with the enrollment paperwork in my hand. It wasn't a hard decision once I saw it."</p>
+          <p class="text-[12px] font-semibold text-slate-400 mt-3">— Alpha Parent, Miami</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="exp-after" class="exp-panel reveal">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-[1.4rem] font-extrabold text-alpha-dark mb-4">The community doesn't end on Friday.</h3>
+          <p class="text-slate-600 text-sm leading-[1.8] mb-4">Alpha parents are a different kind of community. They're builders, entrepreneurs, and people who take their children's education seriously. Whether you enroll full-time or not, the relationships you build this week tend to last.</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> Access to the Alpha parent community network</li>
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> Fall enrollment window: August 15</li>
+            <li class="flex items-start gap-3 text-sm text-slate-700"><span class="text-alpha-mid mt-0.5 font-bold">→</span> Following year enrollment: January 31</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-[20px] border border-alpha-border p-7">
+          <p class="text-sm text-slate-600 italic leading-[1.8]">"One thing we've noticed about the community of families that have joined Alpha is that it's a real community of doers. These are people who have created businesses, they're building things out in the real world — and they're interesting and they're fun."</p>
+          <p class="text-[12px] font-semibold text-slate-400 mt-3">— Elementary Parent, Santa Barbara</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -659,29 +888,66 @@
 <!-- ═══════════════════════════════════════════════════════
      LOCATIONS
 ════════════════════════════════════════════════════════ -->
-<section id="locations" class="bg-alpha-bg py-[100px] px-6">
+<section id="locations" class="bg-white py-[80px] px-6">
   <div class="max-w-[1100px] mx-auto">
     <div class="text-center mb-12 reveal">
       <p class="section-label text-alpha-mid mb-3">The Locations</p>
-      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">22 campuses. One near you.</h2>
-      <p class="text-[clamp(0.9rem,1.4vw,1.05rem)] text-slate-500 max-w-[560px] mx-auto mt-4 leading-[1.75]">Alpha Summer runs at all 22 Alpha School campuses nationwide. Find your nearest location and check availability below.</p>
+      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">22 campuses nationwide.</h2>
+      <p class="text-[clamp(0.9rem,1.4vw,1rem)] text-slate-500 mt-3 max-w-[480px] mx-auto">Find the campus nearest you and check availability for your preferred week.</p>
     </div>
-    <div class="bg-white rounded-[20px] border border-alpha-border overflow-hidden reveal" style="height:480px;">
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d13000000!2d-98!3d38!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-        width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        title="Alpha Summer campus locations">
-      </iframe>
+
+    <!-- Map placeholder -->
+    <div class="map-placeholder rounded-[24px] h-[400px] flex items-center justify-center mb-10 reveal">
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-full bg-alpha-mid/10 flex items-center justify-center mx-auto mb-4">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <p class="text-alpha-mid font-semibold text-sm">Interactive map loading...</p>
+        <p class="text-slate-400 text-[12px] mt-1">22 campuses across the US</p>
+      </div>
     </div>
-    <div class="mt-8 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 reveal">
-      <div class="bg-white rounded-xl border border-alpha-border px-4 py-3 text-sm font-medium text-slate-700">Austin, TX</div>
-      <div class="bg-white rounded-xl border border-alpha-border px-4 py-3 text-sm font-medium text-slate-700">Scottsdale, AZ</div>
-      <div class="bg-white rounded-xl border border-alpha-border px-4 py-3 text-sm font-medium text-slate-700">Miami, FL</div>
-      <div class="bg-white rounded-xl border border-alpha-border px-4 py-3 text-sm font-medium text-slate-700">Plano, TX</div>
-      <div class="bg-white rounded-xl border border-alpha-border px-4 py-3 text-sm font-medium text-slate-700">New York, NY</div>
-      <div class="bg-white rounded-xl border border-alpha-border px-4 py-3 text-sm font-medium text-slate-700">Los Angeles, CA</div>
-      <div class="bg-white rounded-xl border border-alpha-border px-4 py-3 text-sm font-medium text-slate-700">Chicago, IL</div>
-      <div class="bg-white rounded-xl border border-alpha-border px-4 py-3 text-sm font-medium text-slate-700">+ 15 more →</div>
+
+    <!-- Campus grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 reveal">
+      <div class="bg-alpha-bg rounded-xl border border-alpha-border p-4 text-center">
+        <img src="https://alphasummer.vercel.app/alpha-elementary.svg" alt="Austin" class="w-8 h-8 mx-auto mb-2 opacity-60" />
+        <p class="text-sm font-semibold text-alpha-dark">Austin, TX</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">From $1,500</p>
+      </div>
+      <div class="bg-alpha-bg rounded-xl border border-alpha-border p-4 text-center">
+        <img src="https://alphasummer.vercel.app/alpha-elementary.svg" alt="Scottsdale" class="w-8 h-8 mx-auto mb-2 opacity-60" />
+        <p class="text-sm font-semibold text-alpha-dark">Scottsdale, AZ</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">From $1,500</p>
+      </div>
+      <div class="bg-alpha-bg rounded-xl border border-alpha-border p-4 text-center">
+        <img src="https://alphasummer.vercel.app/alpha-elementary.svg" alt="Miami" class="w-8 h-8 mx-auto mb-2 opacity-60" />
+        <p class="text-sm font-semibold text-alpha-dark">Miami, FL</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">From $1,500</p>
+      </div>
+      <div class="bg-alpha-bg rounded-xl border border-alpha-border p-4 text-center">
+        <img src="https://alphasummer.vercel.app/alpha-elementary.svg" alt="San Francisco" class="w-8 h-8 mx-auto mb-2 opacity-60" />
+        <p class="text-sm font-semibold text-alpha-dark">San Francisco, CA</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">From $1,500</p>
+      </div>
+      <div class="bg-alpha-bg rounded-xl border border-alpha-border p-4 text-center">
+        <img src="https://alphasummer.vercel.app/alpha-elementary.svg" alt="Palo Alto" class="w-8 h-8 mx-auto mb-2 opacity-60" />
+        <p class="text-sm font-semibold text-alpha-dark">Palo Alto, CA</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">From $1,500</p>
+      </div>
+      <div class="bg-alpha-bg rounded-xl border border-alpha-border p-4 text-center">
+        <img src="https://alphasummer.vercel.app/alpha-elementary.svg" alt="New York" class="w-8 h-8 mx-auto mb-2 opacity-60" />
+        <p class="text-sm font-semibold text-alpha-dark">New York, NY</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">From $1,500</p>
+      </div>
+      <div class="bg-alpha-bg rounded-xl border border-alpha-border p-4 text-center">
+        <img src="https://alphasummer.vercel.app/alpha-elementary.svg" alt="Plano" class="w-8 h-8 mx-auto mb-2 opacity-60" />
+        <p class="text-sm font-semibold text-alpha-dark">Plano, TX</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">From $1,500</p>
+      </div>
+      <div class="bg-alpha-bg rounded-xl border border-alpha-border p-4 text-center">
+        <p class="text-sm font-semibold text-alpha-mid">+ 15 more →</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">View all locations</p>
+      </div>
     </div>
   </div>
 </section>
@@ -689,36 +955,71 @@
 <!-- ═══════════════════════════════════════════════════════
      DAILY SCHEDULE
 ════════════════════════════════════════════════════════ -->
-<section id="schedule" class="bg-white py-[100px] px-6">
-  <div class="max-w-[860px] mx-auto">
+<section id="schedule" class="bg-alpha-bg py-[80px] px-6">
+  <div class="max-w-[760px] mx-auto">
     <div class="text-center mb-12 reveal">
-      <p class="section-label text-alpha-mid mb-3">A Day at Alpha Summer</p>
-      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">What a regular Tuesday looks like.</h2>
-      <p class="text-[clamp(0.9rem,1.4vw,1.05rem)] text-slate-500 max-w-[560px] mx-auto mt-4 leading-[1.75]">For your kid, it's the highlight of their summer.</p>
+      <p class="section-label text-alpha-mid mb-3">The Schedule</p>
+      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">A day at Alpha Summer.</h2>
+      <p class="text-[clamp(0.9rem,1.4vw,1rem)] text-slate-500 mt-3">Every day is structured. Every minute is intentional.</p>
     </div>
-    <div class="bg-alpha-bg rounded-[20px] border border-alpha-border overflow-hidden reveal">
-      <div class="grid grid-cols-[140px_1fr] divide-y divide-alpha-border">
-        <div class="bg-alpha-deep/5 px-5 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-slate-400">8:00 – 8:30</div>
-        <div class="px-5 py-4 text-sm text-slate-700 font-medium">Arrival, Limitless Launch — goal-setting and morning energy</div>
-        <div class="bg-alpha-deep/5 px-5 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-slate-400">8:30 – 10:30</div>
-        <div class="px-5 py-4 text-sm text-slate-700 font-medium">Core Skills — 2 hours of personalized, AI-powered academics (math + reading)</div>
-        <div class="bg-alpha-deep/5 px-5 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-slate-400">10:30 – 11:00</div>
-        <div class="px-5 py-4 text-sm text-slate-700 font-medium">Break + snack</div>
-        <div class="bg-alpha-deep/5 px-5 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-slate-400">11:00 – 12:30</div>
-        <div class="px-5 py-4 text-sm text-slate-700 font-medium">Life Skills Workshop — AI project or physical challenge</div>
-        <div class="bg-alpha-deep/5 px-5 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-slate-400">12:30 – 1:15</div>
-        <div class="px-5 py-4 text-sm text-slate-700 font-medium">Lunch + social time</div>
-        <div class="bg-alpha-deep/5 px-5 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-slate-400">1:15 – 3:00</div>
-        <div class="px-5 py-4 text-sm text-slate-700 font-medium">Project Work — building, iterating, and preparing for Friday showcase</div>
-        <div class="bg-alpha-deep/5 px-5 py-4 text-[12px] font-bold uppercase tracking-[0.1em] text-slate-400">3:00 – 3:30</div>
-        <div class="px-5 py-4 text-sm text-slate-700 font-medium">Town Hall — reflection, recognition, and community</div>
+
+    <div class="space-y-3 reveal">
+      <div class="schedule-card bg-white rounded-xl border border-alpha-border p-5 flex items-start gap-5">
+        <div class="text-[12px] font-bold text-alpha-mid w-20 shrink-0 pt-0.5">8:00 AM</div>
+        <div>
+          <p class="font-semibold text-alpha-dark text-sm">Morning Launch</p>
+          <p class="text-[13px] text-slate-500 mt-0.5">Students arrive, set daily goals with their guide, and get oriented for the day.</p>
+        </div>
       </div>
-    </div>
-    <!-- Town hall testimonial -->
-    <div class="mt-10 max-w-[600px] mx-auto text-center reveal">
-      <p class="quote-mark leading-none mb-2">"</p>
-      <blockquote class="font-serif italic text-slate-700 leading-[1.7]">"They absolutely hate when I have to pick them up early. 'You pulled me out of town hall, why would you do that? You know this, I want to be in school.' When you hear that, it just brings joy into my heart."</blockquote>
-      <p class="text-sm font-semibold text-alpha-mid mt-3">— Elementary Parent, Austin</p>
+      <div class="schedule-card bg-white rounded-xl border border-alpha-border p-5 flex items-start gap-5">
+        <div class="text-[12px] font-bold text-alpha-mid w-20 shrink-0 pt-0.5">8:30 AM</div>
+        <div>
+          <p class="font-semibold text-alpha-dark text-sm">Personalized Academics</p>
+          <p class="text-[13px] text-slate-500 mt-0.5">2 hours of AI-powered, one-on-one instruction at exactly your child's level. No waiting for the class. No being held back.</p>
+        </div>
+      </div>
+      <div class="schedule-card bg-white rounded-xl border border-alpha-border p-5 flex items-start gap-5">
+        <div class="text-[12px] font-bold text-alpha-mid w-20 shrink-0 pt-0.5">10:30 AM</div>
+        <div>
+          <p class="font-semibold text-alpha-dark text-sm">Break + Reflection</p>
+          <p class="text-[13px] text-slate-500 mt-0.5">Students review their academic progress with their guide and set afternoon goals.</p>
+        </div>
+      </div>
+      <div class="schedule-card bg-white rounded-xl border border-alpha-border p-5 flex items-start gap-5">
+        <div class="text-[12px] font-bold text-alpha-mid w-20 shrink-0 pt-0.5">11:00 AM</div>
+        <div>
+          <p class="font-semibold text-alpha-dark text-sm">AI Workshop</p>
+          <p class="text-[13px] text-slate-500 mt-0.5">The AI-first project workshop for the week. Students build, create, and ship something real.</p>
+        </div>
+      </div>
+      <div class="schedule-card bg-white rounded-xl border border-alpha-border p-5 flex items-start gap-5">
+        <div class="text-[12px] font-bold text-alpha-mid w-20 shrink-0 pt-0.5">12:30 PM</div>
+        <div>
+          <p class="font-semibold text-alpha-dark text-sm">Lunch</p>
+          <p class="text-[13px] text-slate-500 mt-0.5">Unstructured social time. Students eat, talk, and decompress.</p>
+        </div>
+      </div>
+      <div class="schedule-card bg-white rounded-xl border border-alpha-border p-5 flex items-start gap-5">
+        <div class="text-[12px] font-bold text-alpha-mid w-20 shrink-0 pt-0.5">1:15 PM</div>
+        <div>
+          <p class="font-semibold text-alpha-dark text-sm">Physical Movement Workshop</p>
+          <p class="text-[13px] text-slate-500 mt-0.5">The high-movement, physical challenge workshop. Grit, coordination, and confidence — built in real time.</p>
+        </div>
+      </div>
+      <div class="schedule-card bg-white rounded-xl border border-alpha-border p-5 flex items-start gap-5">
+        <div class="text-[12px] font-bold text-alpha-mid w-20 shrink-0 pt-0.5">2:45 PM</div>
+        <div>
+          <p class="font-semibold text-alpha-dark text-sm">Daily Debrief + Dismissal</p>
+          <p class="text-[13px] text-slate-500 mt-0.5">Students review the day with their guide, celebrate wins, and set tomorrow's goals.</p>
+        </div>
+      </div>
+      <div class="schedule-card bg-alpha-mid/5 rounded-xl border border-alpha-mid/20 p-5 flex items-start gap-5">
+        <div class="text-[12px] font-bold text-alpha-mid w-20 shrink-0 pt-0.5">Friday PM</div>
+        <div>
+          <p class="font-semibold text-alpha-dark text-sm">The Friday Showcase ✦</p>
+          <p class="text-[13px] text-slate-500 mt-0.5">Students present their week's work to parents. You receive the Student Profile and meet with your Dean of Parents. The week ends with a standing ovation.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -726,93 +1027,72 @@
 <!-- ═══════════════════════════════════════════════════════
      FAQs
 ════════════════════════════════════════════════════════ -->
-<section id="faqs" class="bg-alpha-bg py-[100px] px-6">
+<section id="faqs" class="bg-white py-[80px] px-6">
   <div class="max-w-[760px] mx-auto">
     <div class="text-center mb-12 reveal">
-      <p class="section-label text-alpha-mid mb-3">Common Questions</p>
-      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">Every question you have about Alpha<br/><span class="font-serif italic font-bold">can be answered in one week.</span></h2>
+      <p class="section-label text-alpha-mid mb-3">FAQs</p>
+      <h2 class="text-[clamp(1.9rem,3.5vw,3rem)] font-extrabold text-alpha-dark leading-[1.15] tracking-[-0.02em]">The questions every parent asks.</h2>
     </div>
+
     <div class="space-y-3 reveal" id="faq-list">
       <!-- FAQ items -->
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">How is this different from a summer camp?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
+      <div class="faq-item bg-alpha-bg rounded-xl border border-alpha-border overflow-hidden">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+          <span class="font-semibold text-alpha-dark text-sm pr-4">Is Alpha Summer really just one week?</span>
+          <span class="faq-icon text-alpha-mid text-xl font-light shrink-0">+</span>
         </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">Alpha Summer is not a camp. It's the actual Alpha School experience — the same AI-powered academics, the same life skills workshops, the same guide model — compressed into one week or one month. The entire purpose is to let your family experience what Alpha is really like before committing to full-time enrollment. You'll leave with real data about your child's academic level, a personalized academic plan, and a clear answer to whether Alpha is right for your family.</p>
+        <div class="faq-answer px-5 text-sm text-slate-600 leading-[1.8]">
+          <div class="pb-5">Yes. The Alpha Experience is a single week — Monday through Friday. It's designed to give you and your child a complete picture of what Alpha School is like, including the academics, the workshops, the guide relationship, and the Friday Showcase. If you want more time, the Alpha Transform program is 4 weeks.</div>
         </div>
       </div>
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">What if I want to make the switch in the fall or for the following school year?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
+
+      <div class="faq-item bg-alpha-bg rounded-xl border border-alpha-border overflow-hidden">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+          <span class="font-semibold text-alpha-dark text-sm pr-4">How is 2 hours of academics enough?</span>
+          <span class="faq-icon text-alpha-mid text-xl font-light shrink-0">+</span>
         </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">Alpha Summer is a standalone experience — no commitment required. If you love what you see, your Dean of Parents will walk you through everything you need to make the switch in the fall or for the following school year. Many families begin the enrollment conversation on Friday of their Alpha Summer week.</p>
+        <div class="faq-answer px-5 text-sm text-slate-600 leading-[1.8]">
+          <div class="pb-5">Because every minute is spent at exactly your child's level, not the class average. Traditional schools spend most of the day managing a room of 25 students at different levels. At Alpha, the AI handles instruction and pacing for each student individually. The result is that 2 focused hours produces more learning than a full traditional school day. The NWEA MAP® data backs this up — Alpha students consistently outperform their peers nationally.</div>
         </div>
       </div>
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">Can we enroll in Alpha School right after Alpha Summer?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
+
+      <div class="faq-item bg-alpha-bg rounded-xl border border-alpha-border overflow-hidden">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+          <span class="font-semibold text-alpha-dark text-sm pr-4">What if I want to make the switch in the fall or for the following school year?</span>
+          <span class="faq-icon text-alpha-mid text-xl font-light shrink-0">+</span>
         </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">Yes. Alpha Summer is designed to be your family's on-ramp to full-time Alpha enrollment. On Friday of your week, your Dean of Parents will sit with you one-on-one to discuss your child's experience, share their academic plan, and walk through the fall enrollment process. Many families make the decision to enroll before they leave on Friday.</p>
+        <div class="faq-answer px-5 text-sm text-slate-600 leading-[1.8]">
+          <div class="pb-5">Alpha Summer is a standalone experience — no commitment required. If you love what you see, your Dean of Parents will walk you through everything you need to make the switch in the fall or for the following school year. Fall enrollment closes August 15. Following-year enrollment opens January 31.</div>
         </div>
       </div>
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">What is the parent community?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
+
+      <div class="faq-item bg-alpha-bg rounded-xl border border-alpha-border overflow-hidden">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+          <span class="font-semibold text-alpha-dark text-sm pr-4">What grades does Alpha Summer serve?</span>
+          <span class="faq-icon text-alpha-mid text-xl font-light shrink-0">+</span>
         </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">When you register for Alpha Summer, you'll be invited to join our private parent community — a hub where you can connect directly with current and prospective Alpha families, access exclusive content, receive invites to events, and start building relationships before your child's first day. Many parents tell us the community is one of the best parts of Alpha.</p>
+        <div class="faq-answer px-5 text-sm text-slate-600 leading-[1.8]">
+          <div class="pb-5">Alpha Summer serves students in Kindergarten through 8th grade, organized into four age bands: K–1, 2–3, 4–5, and 6–8. Each band has its own curated workshop combination designed specifically for that developmental stage.</div>
         </div>
       </div>
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">What happens at the end of the week?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
+
+      <div class="faq-item bg-alpha-bg rounded-xl border border-alpha-border overflow-hidden">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+          <span class="font-semibold text-alpha-dark text-sm pr-4">What is the refund policy?</span>
+          <span class="faq-icon text-alpha-mid text-xl font-light shrink-0">+</span>
         </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">Friday is the culmination of the week. Your child presents what they built to an audience of families. You'll receive your child's personalized Student Profile — a 12-dimension portrait of who they are, built by their guide across the week. And your Dean of Parents will sit with you one-on-one to review your child's academic plan and discuss fall enrollment. You'll leave with a clear, confident answer.</p>
+        <div class="faq-answer px-5 text-sm text-slate-600 leading-[1.8]">
+          <div class="pb-5">Full refund if cancelled 30 or more days before your start date. No questions asked. We want you to feel completely confident in your decision.</div>
         </div>
       </div>
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">What is the student-to-guide ratio?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
+
+      <div class="faq-item bg-alpha-bg rounded-xl border border-alpha-border overflow-hidden">
+        <button class="w-full flex items-center justify-between p-5 text-left" onclick="toggleFaq(this)">
+          <span class="font-semibold text-alpha-dark text-sm pr-4">What does the 43% statistic mean?</span>
+          <span class="faq-icon text-alpha-mid text-xl font-light shrink-0">+</span>
         </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">Guides work with small groups only — ensuring every student gets the individual attention and relationship that makes Alpha work. Our guides are world-class mentors who specialize in knowing your child as an individual. They are the magic that makes Alpha work.</p>
-        </div>
-      </div>
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">What ages and grades is Alpha Summer for?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
-        </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">Alpha Summer is open to students in Kindergarten through 8th grade. Students are grouped by age band (K–1, Grades 2–3, Grades 4–5, Grades 6–8) and placed in academic levels based on their diagnostic results — not their age — to ensure every child works at exactly the right level.</p>
-        </div>
-      </div>
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">Do I still need to schedule a Shadow Day?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
-        </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">No. Alpha Summer is your family's full introduction to Alpha School. Your child experiences the real Alpha day for an entire week. By Friday, your child's guide will have completed a Student Profile, you'll have a personalized Academic Snapshot, and your Dean of Parents will walk you through the enrollment path. Everything a Shadow Day provides, Alpha Summer delivers in greater depth over five days. No separate application or evaluation is needed.</p>
-        </div>
-      </div>
-      <div class="faq-item bg-white rounded-[16px] border border-alpha-border overflow-hidden">
-        <button class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-slate-900 text-[0.95rem]">What is the refund policy?</span>
-          <span class="faq-icon text-alpha-mid text-xl font-light flex-shrink-0">+</span>
-        </button>
-        <div class="faq-answer px-6">
-          <p class="text-sm text-slate-600 leading-[1.75] pb-5">Full refund if cancelled 30 or more days before your start date. 50% refund if cancelled 14–29 days before. No refunds within 14 days of your start date. <a href="https://alphasummer.vercel.app/refund-policy" class="text-alpha-mid no-underline hover:underline font-medium">See our Enrollment &amp; Refund Policy for full details →</a></p>
+        <div class="faq-answer px-5 text-sm text-slate-600 leading-[1.8]">
+          <div class="pb-5">43% of Alpha students say they prefer school to summer vacation. In a national survey, only 8% of traditional school students said the same. When kids love school, they learn faster, retain more, and develop a relationship with learning that lasts a lifetime. That's what we're building.</div>
         </div>
       </div>
     </div>
@@ -822,28 +1102,21 @@
 <!-- ═══════════════════════════════════════════════════════
      FINAL CTA
 ════════════════════════════════════════════════════════ -->
-<section class="bg-alpha-deep py-[100px] px-6 relative overflow-hidden">
-  <div class="absolute inset-0 bg-gradient-to-br from-alpha-dark via-alpha-deep to-[#1e0080] opacity-80"></div>
-  <div class="relative z-10 max-w-[760px] mx-auto text-center">
-    <p class="section-label text-alpha-light mb-4">One Week at Alpha Experience</p>
-    <h2 class="text-[clamp(2rem,4vw,3.5rem)] font-extrabold text-white leading-[1.12] tracking-[-0.02em] mb-4">By Friday, you'll know.</h2>
-    <p class="text-[clamp(0.95rem,1.5vw,1.1rem)] text-white/70 max-w-[560px] mx-auto leading-[1.75] mb-10">Stop wondering. Come see it for yourself. Every question you have about Alpha can be answered in just one week this summer.</p>
-
-    <!-- Final testimonial -->
-    <div class="bg-white/8 border border-white/15 rounded-[16px] p-7 mb-10 text-left max-w-[600px] mx-auto">
-      <p class="font-serif italic text-white/90 leading-[1.7] text-[1rem]">"Change is scary. But in this day and age, it's necessary. The results speak for themselves. If you are strongly considering Alpha, do it. You and your child will both thank yourselves for years."</p>
-      <p class="text-sm font-semibold text-alpha-light mt-3">— Pre-K Parent, Plano</p>
-    </div>
-
-    <a href="https://alphasummer.vercel.app/signup" class="inline-flex items-center gap-2 bg-white text-alpha-deep hover:bg-alpha-bg font-bold text-[16px] rounded-full px-10 py-5 transition-all shadow-xl shadow-black/30 no-underline">I'm ready to try Alpha this summer →</a>
-    <p class="scarcity-text text-white/40 mt-3">Spots are limited — guides work with small groups only.</p>
-
-    <!-- Trust badges -->
-    <div class="flex flex-wrap justify-center gap-6 mt-10 text-white/50 text-[12px] font-medium">
-      <span>🔒 Secure Registration</span>
-      <span>✓ Full Refund if Cancelled 30+ Days Out</span>
-      <span>📍 22 Campuses Nationwide</span>
-      <span>🎓 Grades K–8 · All Levels Welcome</span>
+<section class="bg-alpha-dark py-[100px] px-6 text-center">
+  <div class="max-w-[680px] mx-auto">
+    <div class="reveal">
+      <img src="https://go.alpha.school/hubfs/Landing%20Pages/Logos/Alpha-Bird-Icon-Only.png" alt="Alpha" class="w-14 h-14 mx-auto mb-8 opacity-80" style="filter:brightness(0) invert(1)" />
+      <h2 class="text-[clamp(2rem,4vw,3.2rem)] font-extrabold text-white leading-[1.15] tracking-[-0.025em] mb-6">
+        Change is scary.<br/>
+        <em class="font-serif italic">But in this day and age, it's necessary.</em>
+      </h2>
+      <p class="text-white/60 text-[clamp(0.9rem,1.4vw,1.05rem)] leading-[1.8] mb-4 max-w-[520px] mx-auto">The results speak for themselves. If you are strongly considering Alpha, do it. You and your child will both thank yourselves for years.</p>
+      <p class="text-white/40 text-[13px] font-serif italic mb-10">— Pre-K Parent, Plano</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://alphasummer.vercel.app/signup" class="bg-white hover:bg-alpha-bg text-alpha-dark font-bold text-[15px] rounded-full px-9 py-4 transition-all no-underline">Reserve Your Week →</a>
+        <a href="https://alphasummer.vercel.app/signup" class="border border-white/30 hover:border-white/60 text-white font-medium text-[15px] rounded-full px-9 py-4 transition-all no-underline">View All Locations</a>
+      </div>
+      <p class="text-white/30 text-[12px] mt-5">Spots are limited — guides work with small groups only.</p>
     </div>
   </div>
 </section>
@@ -851,93 +1124,94 @@
 <!-- ═══════════════════════════════════════════════════════
      FOOTER
 ════════════════════════════════════════════════════════ -->
-<footer class="bg-alpha-dark py-10 px-6">
-  <div class="max-w-[1100px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-white/40 text-[12px]">
-    <div class="flex items-center gap-2">
-      <img src="https://go.alpha.school/hubfs/Landing%20Pages/Logos/Alpha-Bird-Icon-Only.png" alt="Alpha" class="w-6 h-6 object-contain opacity-50" />
-      <span>© 2026 Alpha School</span>
+<footer class="bg-alpha-dark border-t border-white/10 py-10 px-6">
+  <div class="max-w-[1100px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex items-center gap-2.5">
+      <img src="https://go.alpha.school/hubfs/Landing%20Pages/Logos/Alpha-Bird-Icon-Only.png" alt="Alpha" class="w-7 h-7 object-contain" style="filter:brightness(0) invert(1) opacity(0.6)" />
+      <span class="text-white/40 text-[12px] font-semibold tracking-[0.12em] uppercase">Alpha Summer</span>
     </div>
     <div class="flex flex-wrap gap-5 justify-center">
-      <a href="https://alpha.school" target="_blank" class="text-white/40 hover:text-white/70 no-underline transition-colors">alpha.school</a>
-      <a href="https://summer.alpha.school" target="_blank" class="text-white/40 hover:text-white/70 no-underline transition-colors">summer.alpha.school</a>
-      <a href="mailto:hello@alpha.school" class="text-white/40 hover:text-white/70 no-underline transition-colors">hello@alpha.school</a>
-      <a href="https://alphasummer.vercel.app/refund-policy" class="text-white/40 hover:text-white/70 no-underline transition-colors">Refund Policy</a>
-      <a href="https://alpha.school/privacy" class="text-white/40 hover:text-white/70 no-underline transition-colors">Privacy Policy</a>
-      <a href="https://alpha.school/terms" class="text-white/40 hover:text-white/70 no-underline transition-colors">Terms of Service</a>
+      <a href="https://alpha.school" target="_blank" class="text-white/40 hover:text-white/70 text-[12px] no-underline transition-colors">Alpha School</a>
+      <a href="https://alphasummer.vercel.app/refund-policy" class="text-white/40 hover:text-white/70 text-[12px] no-underline transition-colors">Refund Policy</a>
+      <a href="https://alpha.school/privacy" target="_blank" class="text-white/40 hover:text-white/70 text-[12px] no-underline transition-colors">Privacy Policy</a>
+      <a href="https://alpha.school/terms" target="_blank" class="text-white/40 hover:text-white/70 text-[12px] no-underline transition-colors">Terms of Service</a>
+      <a href="mailto:admissions@alpha.school" class="text-white/40 hover:text-white/70 text-[12px] no-underline transition-colors">admissions@alpha.school</a>
     </div>
+    <p class="text-white/25 text-[11px]">© 2026 Alpha School. All rights reserved.</p>
   </div>
 </footer>
 
 <!-- ═══════════════════════════════════════════════════════
-     MOBILE STICKY CTA
+     STICKY MOBILE CTA
 ════════════════════════════════════════════════════════ -->
-<div id="mobile-sticky-cta" class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white border-t border-alpha-border px-4 py-3 shadow-lg" style="display:none;">
-  <a href="https://alphasummer.vercel.app/signup" class="block bg-alpha-mid text-white font-bold text-[15px] rounded-full px-6 py-3.5 text-center no-underline w-full">Reserve Your Week →</a>
+<div id="sticky-cta">
+  <a href="https://alphasummer.vercel.app/signup" class="flex-1 bg-alpha-mid text-white text-center font-bold text-[14px] rounded-full py-3 no-underline">Reserve Your Week →</a>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════
      JAVASCRIPT
 ════════════════════════════════════════════════════════ -->
 <script>
-// ── Nav scroll behavior ──
-const nav = document.getElementById('main-nav');
-const mobileStickyBtn = document.getElementById('mobile-sticky-cta');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 60) {
-    nav.classList.remove('nav-transparent');
-    nav.classList.add('nav-scrolled');
-    if (mobileStickyBtn) mobileStickyBtn.style.display = 'block';
-  } else {
-    nav.classList.add('nav-transparent');
-    nav.classList.remove('nav-scrolled');
-    if (mobileStickyBtn) mobileStickyBtn.style.display = 'none';
+  // ── Scroll-reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Nav scroll behavior ──
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) nav.classList.add('nav-scrolled');
+    else nav.classList.remove('nav-scrolled');
+  });
+
+  // ── Mobile menu ──
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+
+  // ── Hero video ──
+  function playHeroVideo() {
+    document.getElementById('yt-hero-thumb').classList.add('hidden');
+    const player = document.getElementById('yt-hero-player');
+    player.classList.remove('hidden');
+    document.getElementById('yt-iframe').src = 'https://www.youtube.com/embed/GffrVXcz8Ck?autoplay=1&rel=0&modestbranding=1';
   }
-});
 
-// ── Mobile menu ──
-document.getElementById('hamburger').addEventListener('click', () => {
-  const menu = document.getElementById('mobile-menu');
-  menu.classList.toggle('open');
-});
-document.querySelectorAll('#mobile-menu a').forEach(a => {
-  a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
-});
-
-// ── Scroll reveal ──
-const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
-}, { threshold: 0.12 });
-revealEls.forEach(el => revealObserver.observe(el));
-
-// ── Workshop band tabs ──
-document.querySelectorAll('.band-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    const band = tab.dataset.band;
-    document.querySelectorAll('.band-tab').forEach(t => t.classList.remove('active'));
+  // ── Grade band tabs ──
+  function switchBand(band, btn) {
     document.querySelectorAll('.band-panel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    const panel = document.getElementById('band-' + band);
-    if (panel) { panel.classList.add('active'); panel.classList.add('visible'); }
-  });
-});
+    document.querySelectorAll('.band-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('band-' + band).classList.add('active');
+    btn.classList.add('active');
+  }
 
-// ── Timeline tabs ──
-document.querySelectorAll('.timeline-tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    const tabId = tab.dataset.tab;
-    document.querySelectorAll('.timeline-tab').forEach(t => t.classList.remove('active'));
+  // ── Academics timeline tabs ──
+  function switchTimeline(panel, btn) {
     document.querySelectorAll('.timeline-panel').forEach(p => p.classList.remove('active'));
-    tab.classList.add('active');
-    const panel = document.getElementById('tab-' + tabId);
-    if (panel) panel.classList.add('active');
-  });
-});
+    document.querySelectorAll('.timeline-tab').forEach(t => {
+      t.classList.remove('active');
+      t.classList.add('bg-white/8', 'text-white/60');
+      t.classList.remove('bg-white/15', 'text-white');
+    });
+    document.getElementById('panel-' + panel).classList.add('active');
+    btn.classList.add('active');
+    btn.classList.remove('bg-white/8', 'text-white/60');
+    btn.classList.add('bg-white/15', 'text-white');
+  }
 
-// ── FAQ accordion ──
-document.querySelectorAll('.faq-trigger').forEach(trigger => {
-  trigger.addEventListener('click', () => {
-    const item = trigger.closest('.faq-item');
+  // ── Parent experience tabs ──
+  function switchExp(panel, btn) {
+    document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('exp-' + panel).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── FAQ accordion ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
     const answer = item.querySelector('.faq-answer');
     const isOpen = item.classList.contains('open');
     // Close all
@@ -950,16 +1224,7 @@ document.querySelectorAll('.faq-trigger').forEach(trigger => {
       item.classList.add('open');
       answer.classList.add('open');
     }
-  });
-});
-
-// ── Smooth scroll for anchor links ──
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  });
-});
+  }
 </script>
 </body>
 </html>
